@@ -6,7 +6,9 @@ on:
       - main
     paths:
       - "assets/**"
+      - "scripts/brand_css.jq"
       - "scripts/stage_assets.sh"
+      - "styles/**"
       - ".github/workflows/sync-assets.yaml"
   workflow_dispatch:
 

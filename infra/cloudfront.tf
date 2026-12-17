@@ -80,6 +80,10 @@ resource "aws_cloudfront_distribution" "assets" {
 
     # Managed-CachingOptimized
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
+
+    # Managed-SimpleCORS. Browsers only load fonts from another site, like the
+    # ones in brand.css, when that site allows it.
+    response_headers_policy_id = "60669652-455b-4ae9-85a4-c4c02393f86c"
   }
 
   ordered_cache_behavior {

@@ -49,6 +49,18 @@ embeds the credit in every image it makes, as the EXIF artist and the XMP
 creator and credit line. All other metadata is still stripped. A credit for a
 version that doesn't exist fails the staging script.
 
+## Shared stylesheet
+
+`/brand.css` is the look of my small tools: colors, dark mode, fonts, and basics like cards and
+buttons. A page links to it and adds only what's its own:
+
+```html
+<link rel="stylesheet" href="https://assets.bensoyka.com/brand.css">
+```
+
+`scripts/stage_assets.sh` makes it from `assets/brand.json` and `styles/brand.css`. A page's
+Content-Security-Policy has to allow `https://assets.bensoyka.com` in `style-src` and `font-src`.
+
 ## URL scheme
 
 The **extension picks the output format**. It doesn't have to match how the

@@ -97,4 +97,10 @@ done < <(jq -r 'keys[]' "$credits_file")
 
 printf '%s\n' "$credits" >"$out_dir/photo-credits.json"
 
+# brand.css is styles/brand.css with the colors and fonts from brand.json on top.
+{
+    jq --raw-output --from-file "$root_dir/scripts/brand_css.jq" "$src_dir/brand.json"
+    cat "$root_dir/styles/brand.css"
+} >"$out_dir/brand.css"
+
 exit "$status"

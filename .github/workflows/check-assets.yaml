@@ -6,7 +6,9 @@ on:
   pull_request:
     paths:
       - "assets/**"
+      - "scripts/brand_css.jq"
       - "scripts/stage_assets.sh"
+      - "styles/**"
       - ".github/workflows/check-assets.yaml"
 
 permissions:
