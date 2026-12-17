@@ -3,7 +3,8 @@
 ## Fonts
 - Logo primary ("Ben Soyka"): [Roca](https://fonts.adobe.com/fonts/roca) Light
 - Logo secondary ("Photography"): [Journal](https://fonts.adobe.com/fonts/journal) OT Ultra
-- Poster text: [Bree Serif](https://fonts.adobe.com/fonts/bree-serif)
+- Poster text and website titles: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) Bold
+- Other website text: [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans)
 
 ## Colors
 ### For light backgrounds

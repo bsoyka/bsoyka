@@ -10,7 +10,6 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "@fontsource/bree-serif": "^5.3.1",
     "@fontsource/bricolage-grotesque": "^5.3.2",
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "astro": "^7.5.2"

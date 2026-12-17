@@ -3,7 +3,6 @@ import "@fontsource/bricolage-grotesque/latin-700.css";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
-import "@fontsource/bree-serif/latin-400.css";
 import {
     colors,
     cssVariables,
@@ -59,6 +58,7 @@ const logos = {
         ["stacked", "Stacked"],
         ["circle", "Circle"],
         ["icon", "Icon"],
+        ["header", "Header"],
     ].flatMap(([file, name]) => [
         { file: `${file}-on-light`, name, use: "On light backgrounds", background: white },
         { file: `${file}-on-dark`, name, use: "On dark backgrounds and photos", background: black },
@@ -142,7 +142,8 @@ const snippets = [
                         <h3>One person, two volumes</h3>
                         <ul class="list">
                             <li>Personal uses a couple of colors. Photography uses all six.</li>
-                            <li>Photography's logo, colors, and fonts never change to match. They're on stickers, hats, and shirts that people already know.</li>
+                            <li>Photography's logo and colors never change to match. They're on stickers, hats, and shirts that people already know.</li>
+                            <li>Both brands use Bricolage Grotesque for titles and IBM Plex Sans for other text. Photography's logo keeps its own lettering.</li>
                             <li>When photography shows up in personal things, it brings its own logo and the six-color bar.</li>
                             <li>Never merge the logos or put the six colors on anything that isn't about photography.</li>
                         </ul>
@@ -259,7 +260,7 @@ const snippets = [
                 <div class="grid">
                     <div class="card">
                         <h3>Logo</h3>
-                        <p>The "O" in "Soyka", from Roca Light, with a six-color aperture inside.</p>
+                        <p>The "O" in "Soyka", from Roca Light, with a six-color aperture inside. Use the header logo in website headers and other small spaces.</p>
                         <ul class="logos">
                             {logos.photography.map(({ file, name, use, background }) => (
                                 <li>
@@ -302,9 +303,10 @@ const snippets = [
                         <ul class="list">
                             <li><a href="https://fonts.adobe.com/fonts/roca">Roca</a> Light: "Ben Soyka" in the logo</li>
                             <li><a href="https://fonts.adobe.com/fonts/journal">Journal</a> OT Ultra: "Photography" in the logo</li>
-                            <li><a href="https://fonts.adobe.com/fonts/bree-serif">Bree Serif</a>: posters</li>
+                            <li><a href="https://fonts.google.com/specimen/Bricolage+Grotesque">Bricolage Grotesque</a> Bold: posters and website titles</li>
+                            <li><a href="https://fonts.google.com/specimen/IBM+Plex+Sans">IBM Plex Sans</a>: everything else on the website</li>
                         </ul>
-                        <p class="specimen bree">Book a session</p>
+                        <p class="specimen display">Book a session</p>
                     </div>
                 </div>
             </section>
@@ -572,11 +574,6 @@ const snippets = [
 
     .sans {
         font-size: 1.25rem;
-    }
-
-    .bree {
-        margin-top: 1.25rem;
-        font: 400 2.5rem/1.1 "Bree Serif", serif;
     }
 
     .pairs {

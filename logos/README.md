@@ -25,13 +25,16 @@ named, such as "Aperture", "Ben Soyka", and "Photography".
 
 ## Photography
 
-Each logo (`icon`, `horizontal`, `stacked`, and `circle`) comes in four versions:
+Each logo (`icon`, `horizontal`, `stacked`, `circle`, and `header`) comes in four versions:
 
 | Version | Use |
 | --- | --- |
 | `on-light` | Full color, on light backgrounds |
 | `on-dark` | Full color, on dark backgrounds and photos |
 | `black`, `white` | One color, for things like engraving, embroidery, and stamps |
+
+`header` is for website headers and other small spaces, where "Photography" would be too small to read
+in the others.
 
 The aperture is also the "O" in "Soyka". Full-color logos have one piece per color, and one-color
 logos merge the whole aperture into a single piece, which suits cutting and engraving.

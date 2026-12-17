@@ -119,6 +119,37 @@ const photographyLogos = {
     ],
   }),
 
+  // For website headers and other small spaces. "Photography" is as wide as the
+  // name, so it's still readable at sizes where it would vanish in the others.
+  header: (palette) => {
+    const name = place(merge([ben, syka]), 0, 0);
+    const { left, right, top, bottom } = name.bounds;
+    const tight = merge(
+      photography.map((letter, index) => place(letter, -24.187 * index, 0)),
+    );
+    const scale = (right - left) / tight.bounds.width;
+    const gap = 0.24 * (bottom - top);
+
+    return {
+      width: Math.ceil(right - left),
+      height: Math.ceil(bottom - top + gap + tight.bounds.height * scale),
+      layers: [
+        word("Ben Soyka", palette.main, place(name, -left, -top)),
+        apertureLayer(palette, 936.183 - left, 146.275 - top, 0.370112),
+        word(
+          "Photography",
+          palette.main,
+          place(
+            tight,
+            -tight.bounds.left * scale,
+            bottom - top + gap - tight.bounds.top * scale,
+            scale,
+          ),
+        ),
+      ],
+    };
+  },
+
   // The name in a circle around the aperture
   circle: (palette) => {
     const letters = shapes(ring.filter(({ name }) => !name.includes("arc")));
