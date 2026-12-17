@@ -1,0 +1,75 @@
+name: Update CV
+
+# The CV (bsoyka/cv) uses colors from brand.json, so rebuild it when they might
+# have changed. Changes to the CV itself are built and pushed here by that repo.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/brand.json"
+      - ".github/workflows/update-cv.yaml"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: update-cv
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Rebuild CV
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          path: brand
+
+      - name: Check out CV repo
+        uses: actions/checkout@v6
+        with:
+          repository: bsoyka/cv
+          path: cv
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@e6a8b3978addb5a52f2b4cd9d91eafa7f0ab959d # v4.2.0
+        with:
+          working_directory: cv
+
+      # Uses this commit's brand.json, since the published one may not be updated yet
+      - name: Build CV PDF
+        working-directory: cv
+        env:
+          BRAND_JSON: ${{ github.workspace }}/brand/assets/brand.json
+        run: mise build
+
+      - name: Commit and push updated PDF
+        id: push
+        working-directory: brand
+        run: |
+          cp ../cv/rendercv_output/Ben_Soyka_CV.pdf assets/doc/cv.pdf
+          git add assets/doc/cv.pdf
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions@github.com"
+          git commit -m "chore: update CV to match brand"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A workflow's own pushes don't start other workflows, so ask for this one
+      - name: Publish updated PDF
+        if: steps.push.outputs.pushed == 'true'
+        working-directory: brand
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync-assets.yaml --ref main
