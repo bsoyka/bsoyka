@@ -58,3 +58,16 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
             --paths "/*"
+
+      # The website builds some of these files into its pages and link previews.
+      # The role can't look up whether the invalidation is done, so wait instead.
+      - name: Rebuild the website
+        env:
+          DEPLOY_HOOK: ${{ secrets.WEBSITE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "WEBSITE_DEPLOY_HOOK isn't set, so the website won't be rebuilt."
+            exit 0
+          fi
+          sleep 120
+          curl --fail --silent --show-error --output /dev/null --request POST "$DEPLOY_HOOK"
