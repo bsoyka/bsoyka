@@ -1,0 +1,13 @@
+{
+  "name": "logos",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "paper": "^0.17.0",
+    "pdfkit": "^0.21.0"
+  }
+}

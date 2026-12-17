@@ -1,0 +1,29 @@
+{
+  "photography": {
+    "light": {
+      "main": "#000000",
+      "purple": "#593779",
+      "blue": "#0a7596",
+      "yellow": "#c09000",
+      "orange": "#bb4715",
+      "red": "#b2211e",
+      "magenta": "#af1160"
+    },
+    "dark": {
+      "main": "#ffffff",
+      "purple": "#8d5fb7",
+      "blue": "#1cbeef",
+      "yellow": "#ffc823",
+      "orange": "#ea7543",
+      "red": "#e14f4c",
+      "magenta": "#eb3791"
+    }
+  },
+  "personal": {
+    "blue": "#2f62b5",
+    "teal": "#2fa9b8",
+    "lightTeal": "#7fdbe6",
+    "ink": "#04080f",
+    "white": "#ffffff"
+  }
+}
