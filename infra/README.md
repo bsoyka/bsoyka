@@ -34,6 +34,20 @@ case-sensitive and the Lambda only looks up lowercase extensions.
 
 Run it locally with `./scripts/stage_assets.sh` and look in `build/site/`.
 
+## Photo credits
+
+`assets/photo-credits.json` names who took each version:
+
+```json
+{ "2026-03-casual": "Drew Miler" }
+```
+
+It's published as `/photo-credits.json`, keyed the way photos are published
+(`casual/2026-03`, plus `casual` while that's the newest version). The Lambda
+embeds the credit in every image it makes, as the EXIF artist and the XMP
+creator and credit line. All other metadata is still stripped. A credit for a
+version that doesn't exist fails the staging script.
+
 ## URL scheme
 
 The **extension picks the output format**. It doesn't have to match how the
@@ -43,7 +57,7 @@ the same base name.
 
 | URL | Result |
 | --- | --- |
-| `/photo/casual.jpg` | Newest version, oriented and metadata stripped, at the source's own resolution |
+| `/photo/casual.jpg` | Newest version, oriented and metadata stripped (except a credit), at the source's own resolution |
 | `/photo/casual/2021-11.jpg?s=400` | A specific older version, 400px |
 | `/photo/casual.jpg?s=400` | Fitted inside a 400×400 box, aspect preserved |
 | `/photo/casual.webp?s=400` | Same image as 400px WebP |

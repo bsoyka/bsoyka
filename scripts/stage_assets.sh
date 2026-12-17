@@ -11,6 +11,12 @@
 # stay addressable. Resolving "latest" here rather than in the transform Lambda
 # keeps the Lambda a plain key lookup with no s3:ListBucket.
 #
+# Photographers are credited in assets/photo-credits.json by version, like
+# {"2026-03-casual": "Drew Miler"}. The published photo-credits.json uses the
+# photo paths above without extensions ("casual/2026-03" and "casual"), so the
+# credit for an undated URL always goes with the photo it serves. It's outside
+# photo/ because CloudFront sends everything in there to the transform Lambda.
+#
 # Written for bash 3.2 (no associative arrays) so it also runs on stock macOS.
 set -euo pipefail
 
@@ -28,6 +34,16 @@ mkdir -p "$out_dir/photo"
 # Extensions the transform Lambda can read a source from.
 name_re='^([0-9]{4}-(0[1-9]|1[0-2]))-([a-z0-9]+(-[a-z0-9]+)*)\.(jpg|jpeg|png|webp|avif)$'
 
+credits_file="$src_dir/photo-credits.json"
+credits='{}'
+
+# Publishes the credit for a version, if it has one, under another key.
+add_credit() {
+    credits="$(jq --arg version "$1" --arg key "$2" --slurpfile source "$credits_file" \
+        'if $source[0][$version] then .[$key] = $source[0][$version] else . end' <<<"$credits")"
+}
+
+versions=""
 status=0
 
 # Newest first, so the first version seen for each name is the one that
@@ -56,9 +72,12 @@ while IFS= read -r filename; do
 
     mkdir -p "$out_dir/photo/$name"
     cp -p "$src_dir/photo/$filename" "$out_dir/photo/$name/$date.$ext"
+    versions="$versions$date-$name"$'\n'
+    add_credit "$date-$name" "$name/$date"
 
     if ! compgen -G "$out_dir/photo/$name.*" >/dev/null; then
         cp -p "$src_dir/photo/$filename" "$out_dir/photo/$name.$ext"
+        add_credit "$date-$name" "$name"
         echo "photo/$name.$ext <- $filename"
     fi
 done < <(find "$src_dir/photo" -mindepth 1 -maxdepth 1 -type f ! -name '.*' -exec basename {} \; | sort -r)
@@ -67,5 +86,15 @@ if find "$src_dir/photo" -mindepth 1 -maxdepth 1 -type d | grep -q .; then
     echo "error: assets/photo/ must be flat; versions are named, not nested" >&2
     status=1
 fi
+
+# A misspelled version would otherwise leave its photo without a credit.
+while IFS= read -r version; do
+    if ! grep -qxF -- "$version" <<<"$versions"; then
+        echo "error: assets/photo-credits.json credits '$version', which isn't in assets/photo/" >&2
+        status=1
+    fi
+done < <(jq -r 'keys[]' "$credits_file")
+
+printf '%s\n' "$credits" >"$out_dir/photo-credits.json"
 
 exit "$status"

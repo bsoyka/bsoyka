@@ -80,6 +80,46 @@ async function fetchSource(base, ext) {
   return null;
 }
 
+// Photographers by photo, like {"casual/2026-03": "Drew Miler"}. Only a missing
+// file means no credit; any other failure is thrown so that CloudFront doesn't
+// hold on to an uncredited copy.
+async function fetchCredit(base) {
+  try {
+    const object = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: "photo-credits.json" }));
+    const credits = JSON.parse(await object.Body.transformToString());
+    return credits[base.slice("photo/".length)];
+  } catch (error) {
+    if (!isMissing(error)) throw error;
+    return undefined;
+  }
+}
+
+const escapeXml = (text) => text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+// EXIF is the most widely read, and XMP is what photo apps and Google Images
+// look for. It's a credit and not a copyright notice, since we only know who
+// took the photo.
+//
+// Adding EXIF to a pipeline also carries over the source's embedded thumbnail,
+// so start again from bare pixels.
+async function embedCredit(pipeline, credit) {
+  const { data, info } = await pipeline.raw().toBuffer({ resolveWithObject: true });
+  const { width, height, channels } = info;
+  const name = escapeXml(credit);
+  return sharp(data, { raw: { width, height, channels } }).withExif({ IFD0: { Artist: credit } }).withXmp(
+    `<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?>
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/">
+      <dc:creator><rdf:Seq><rdf:li>${name}</rdf:li></rdf:Seq></dc:creator>
+      <photoshop:Credit>${name}</photoshop:Credit>
+    </rdf:Description>
+  </rdf:RDF>
+</x:xmpmeta>
+<?xpacket end="w"?>`,
+  );
+}
+
 function error(statusCode, message) {
   return {
     statusCode,
@@ -116,7 +156,9 @@ export async function render(event) {
   const object = await fetchSource(base, ext);
   if (!object) return error(404, "Not found");
 
-  const etag = `"${createHash("sha1").update(object.ETag ?? "").update(key).update(JSON.stringify(params)).digest("hex")}"`;
+  const credit = await fetchCredit(base);
+
+  const etag = `"${createHash("sha1").update(object.ETag ?? "").update(key).update(JSON.stringify({ ...params, credit })).digest("hex")}"`;
 
   if (event.headers?.["if-none-match"] === etag) {
     return { statusCode: 304, headers: { etag } };
@@ -124,13 +166,15 @@ export async function render(event) {
 
   const { size, quality } = params;
 
-  // A bare request still gets normalized: oriented, stripped of metadata, and
-  // re-encoded, but at full source resolution — there's no response-size cap
-  // to protect since the function URL streams.
+  // A bare request still gets normalized: oriented, stripped of metadata other
+  // than a credit, and re-encoded, but at full source resolution — there's no
+  // response-size cap to protect since the function URL streams.
   let pipeline = sharp(await object.Body.transformToByteArray(), { failOn: "error" }).rotate();
   if (size) {
     pipeline = pipeline.resize({ width: size, height: size, fit: "inside", withoutEnlargement: true });
   }
+
+  if (credit) pipeline = await embedCredit(pipeline, credit);
 
   const output = await pipeline
     .toFormat(format.encoder, format.encoder === "png" ? {} : { quality: quality ?? DEFAULT_QUALITY })

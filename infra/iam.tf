@@ -30,9 +30,12 @@ data "aws_iam_policy_document" "transform_lambda" {
 
     actions = ["s3:GetObject"]
 
-    # The Lambda only ever transforms images; the CV and logos never pass
-    # through it.
-    resources = ["${aws_s3_bucket.assets.arn}/photo/*"]
+    # The Lambda only ever transforms images and credits their photographers;
+    # the CV and logos never pass through it.
+    resources = [
+      "${aws_s3_bucket.assets.arn}/photo/*",
+      "${aws_s3_bucket.assets.arn}/photo-credits.json",
+    ]
   }
 }
 
