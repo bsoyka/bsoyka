@@ -7,6 +7,7 @@ on-request image resizing and format conversion.
 assets/photo/<YYYY-MM>-<name>.jpg  ->  staged  ->  S3  ->  CloudFront  ->  /photo/*  ->  transform Lambda (sharp)
 assets/logo/*.svg                  ->  S3  ->  CloudFront  ->  everything else, byte-for-byte
 assets/doc/cv.pdf                  ->  S3  ->  CloudFront
+assets/brand.json                  ->  S3  ->  CloudFront
 ```
 
 ## Photo versions

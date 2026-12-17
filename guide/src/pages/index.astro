@@ -1,0 +1,655 @@
+---
+import "@fontsource/bricolage-grotesque/latin-700.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/bree-serif/latin-400.css";
+import {
+    colors,
+    cssVariables,
+    fonts,
+    photographyColors,
+    roles,
+} from "../lib/brand";
+
+const luminance = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((start) => {
+        const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+        return channel <= 0.04045
+            ? channel / 12.92
+            : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+const contrast = (a: string, b: string) => {
+    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (light + 0.05) / (dark + 0.05);
+};
+
+// The published logos, so the guide always shows and links to the live files
+const logoUrl = "https://assets.bensoyka.com/logo";
+
+const white = "#ffffff";
+const black = "#000000";
+
+const pairs = [
+    { name: "Ink on paper", text: colors.dark.hex, background: colors.paper.hex },
+    { name: "Blue on white", text: colors.primary.hex, background: white },
+    { name: "White on blue", text: white, background: colors.primary.hex },
+    { name: "Blue on mist", text: colors.primary.hex, background: colors.mist.hex },
+    { name: "Blue on peach", text: colors.primary.hex, background: colors.peach.hex },
+    { name: "White on ember", text: white, background: colors.ember.hex },
+];
+
+const paper = colors.paper.hex;
+const night = roles.page.dark;
+
+const logos = {
+    personal: [
+        { file: "tile-blue", name: "Blue tile", use: "The default", background: paper },
+        { file: "tile-white", name: "White tile", use: "On blue and photos", background: colors.primary.hex },
+        { file: "horizontal-on-light", name: "With my name", use: "On light backgrounds", background: paper },
+        { file: "horizontal-on-dark", name: "With my name", use: "On dark backgrounds", background: night },
+        { file: "mark-black", name: "One color, black", use: "For simple printing", background: white },
+        { file: "mark-white", name: "One color, white", use: "For simple printing", background: night },
+    ],
+    photography: [
+        ["horizontal", "Horizontal"],
+        ["stacked", "Stacked"],
+        ["circle", "Circle"],
+        ["icon", "Icon"],
+    ].flatMap(([file, name]) => [
+        { file: `${file}-on-light`, name, use: "On light backgrounds", background: white },
+        { file: `${file}-on-dark`, name, use: "On dark backgrounds and photos", background: black },
+        { file: `${file}-black`, name: `${name}, black`, use: "One color, like engraving", background: white },
+        { file: `${file}-white`, name: `${name}, white`, use: "One color, like embroidery", background: black },
+    ]),
+};
+
+const css = `${cssVariables}
+
+:root {
+  --brand-font-display: "${fonts.display.name}", "${fonts.sans.name}", sans-serif;
+  --brand-font-sans: "${fonts.sans.name}", sans-serif;
+}`;
+
+const photographyCss = `:root {
+${photographyColors.map(({ name, light }) => `  --photo-${name.toLowerCase()}: ${light};`).join("\n")}
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+${photographyColors.map(({ name, dark }) => `    --photo-${name.toLowerCase()}: ${dark};`).join("\n")}
+  }
+}`;
+
+const rendercv = `design:
+  theme: classic
+  colors:
+    name: "${colors.primary.hex}"
+    headline: "${colors.primary.hex}"
+    connections: "${colors.primary.hex}"
+    section_titles: "${colors.primary.hex}"
+    links: "${colors.primary.hex}"
+  typography:
+    font_family:
+      body: ${fonts.sans.name}
+      name: ${fonts.display.name}
+      headline: ${fonts.sans.name}
+      connections: ${fonts.sans.name}
+      section_titles: ${fonts.display.name}`;
+
+const snippets = [
+    { title: "Personal CSS", note: "For websites. Load both fonts separately.", code: css },
+    { title: "Photography CSS", note: "The six logo colors, in light and dark.", code: photographyCss },
+    {
+        title: "RenderCV",
+        note: `For my CV. The fonts folder needs a bold file whose family name is exactly "${fonts.display.name}", or titles fall back to a serif font.`,
+        code: rendercv,
+    },
+];
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="noindex" />
+        <title>Brand guide</title>
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href={`${logoUrl}/personal/tile-blue.svg`} type="image/svg+xml" />
+        <style is:global set:html={cssVariables}></style>
+    </head>
+    <body>
+        <header>
+            <h1 class="title">Brand guide</h1>
+            <p>Everything I need to keep both of my brands consistent. Select any color to copy it.</p>
+            <nav aria-label="Sections">
+                <a href="#together">Together</a>
+                <a href="#personal">Personal</a>
+                <a href="#photography">Photography</a>
+                <a href="#copy">Copy and paste</a>
+            </nav>
+        </header>
+
+        <main>
+            <section id="together">
+                <h2 class="title">Together</h2>
+                <div class="grid two">
+                    <div class="card">
+                        <h3>One person, two volumes</h3>
+                        <ul class="list">
+                            <li>Personal uses a couple of colors. Photography uses all six.</li>
+                            <li>Photography's logo, colors, and fonts never change to match. They're on stickers, hats, and shirts that people already know.</li>
+                            <li>When photography shows up in personal things, it brings its own logo and the six-color bar.</li>
+                            <li>Never merge the logos or put the six colors on anything that isn't about photography.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>One bar, two versions</h3>
+                        <p class="sample title">Minnesota Voting</p>
+                        <p class="sample title photo">
+                            Photography
+                            <span class="bar" aria-hidden="true">
+                                {photographyColors.map(({ name }) => <i style={`background: var(--photo-${name.toLowerCase()})`} />)}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="personal">
+                <h2 class="title">Personal</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Logo</h3>
+                        <p>A "b" made of two bento tiles.</p>
+                        <ul class="logos">
+                            {logos.personal.map(({ file, name, use, background }) => (
+                                <li>
+                                    <div class="stage" style={`background: ${background}`}>
+                                        <img src={`${logoUrl}/personal/${file}.svg`} alt={`Personal logo, ${name.toLowerCase()}`} />
+                                    </div>
+                                    <p><strong>{name}</strong><br />{use}</p>
+                                    <p class="files">
+                                        {["svg", "png", "pdf"].map((type) => (
+                                            <a href={`${logoUrl}/personal/${file}.${type}`} aria-label={`Open ${name}, ${use.toLowerCase()}, as ${type.toUpperCase()}`}>{type.toUpperCase()}</a>
+                                        ))}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Colors</h3>
+                        <ul class="swatches">
+                            {Object.values(colors).map(({ name, hex, use }) => (
+                                <li>
+                                    <button type="button" data-copy={hex} aria-label={`Copy ${name}, ${hex}`} style={`background: ${hex}`} />
+                                    <p><strong>{name}</strong> <code>{hex}</code><br />{use}</p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Light and dark</h3>
+                        <p>Every part of a page has a color for each mode.</p>
+                        <ul class="modes">
+                            {Object.values(roles).map(({ light, dark, use }) => (
+                                <li>
+                                    <div class="split">
+                                        <button type="button" data-copy={light} aria-label={`Copy ${use}, light, ${light}`} style={`background: ${light}`} />
+                                        <button type="button" data-copy={dark} aria-label={`Copy ${use}, dark, ${dark}`} style={`background: ${dark}`} />
+                                    </div>
+                                    <p><strong>{use}</strong><br /><code>{light}</code> / <code>{dark}</code></p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="grid two">
+                        <div class="card">
+                            <h3>{fonts.display.name}</h3>
+                            <p class="specimen display">Side quests<br />0123456789</p>
+                            <p>{fonts.display.use}. Free from <a href="https://fonts.google.com/specimen/Bricolage+Grotesque">Google Fonts</a>.</p>
+                        </div>
+                        <div class="card">
+                            <h3>{fonts.sans.name}</h3>
+                            <p class="specimen sans">Photographing people, launching rockets, and building open-source software.</p>
+                            <p>{fonts.sans.use}. Free from <a href="https://fonts.google.com/specimen/IBM+Plex+Sans">Google Fonts</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Text and background pairs</h3>
+                        <p>Small text needs a contrast of at least 4.5 to be easy to read, and all of these pass.</p>
+                        <ul class="pairs">
+                            {pairs.map(({ name, text, background }) => (
+                                <li style={`color: ${text}; background: ${background}`}>
+                                    <span>{name}</span><span>{contrast(text, background).toFixed(1)}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Details</h3>
+                        <ul class="list">
+                            <li>A page's main title can have a short teal bar underneath, about as wide as two letters. Skip it on card titles.</li>
+                            <li>Cards are flat, with no borders or shadows. Photos run all the way to the edge.</li>
+                            <li>Most cards are white on paper. Tint one or two, and make at most one solid blue.</li>
+                            <li>Blue and teal lead. The warm colors support them and never take over.</li>
+                            <li>The warm side is a nod to the <a href="https://brand.umn.edu/colors">University of Minnesota's palette</a>. Paper and sand are its Sandbar shades, and ember and peach are darker and lighter takes on its Lichen orange.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="photography">
+                <h2 class="title photo">
+                    Photography
+                    <span class="bar" aria-hidden="true">
+                        {photographyColors.map(({ name }) => <i style={`background: var(--photo-${name.toLowerCase()})`} />)}
+                    </span>
+                </h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Logo</h3>
+                        <p>The "O" in "Soyka", from Roca Light, with a six-color aperture inside.</p>
+                        <ul class="logos">
+                            {logos.photography.map(({ file, name, use, background }) => (
+                                <li>
+                                    <div class="stage" style={`background: ${background}`}>
+                                        <img src={`${logoUrl}/photography/${file}.svg`} alt={`Photography logo, ${name.toLowerCase()}`} />
+                                    </div>
+                                    <p><strong>{name}</strong><br />{use}</p>
+                                    <p class="files">
+                                        {["svg", "png", "pdf"].map((type) => (
+                                            <a href={`${logoUrl}/photography/${file}.${type}`} aria-label={`Open ${name}, ${use.toLowerCase()}, as ${type.toUpperCase()}`}>{type.toUpperCase()}</a>
+                                        ))}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Colors</h3>
+                        <p>The first of each pair is for light backgrounds, and the second is for dark ones. Black and white go with them.</p>
+                        <ul class="modes">
+                            {photographyColors.map(({ name, light, dark }) => (
+                                <li>
+                                    <div class="split">
+                                        <button type="button" data-copy={light} aria-label={`Copy ${name} for light backgrounds, ${light}`} style={`background: ${light}`} />
+                                        <button type="button" data-copy={dark} aria-label={`Copy ${name} for dark backgrounds, ${dark}`} style={`background: ${dark}`} />
+                                    </div>
+                                    <p>
+                                        <strong>{name}</strong><br /><code>{light}</code> / <code>{dark}</code>
+                                        {contrast(light, white) < 4.5 && <><br />Too light for small text on white</>}
+                                        {contrast(dark, black) < 4.5 && <><br />Too dark for small text on black</>}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Fonts</h3>
+                        <ul class="list">
+                            <li><a href="https://fonts.adobe.com/fonts/roca">Roca</a> Light: "Ben Soyka" in the logo</li>
+                            <li><a href="https://fonts.adobe.com/fonts/journal">Journal</a> OT Ultra: "Photography" in the logo</li>
+                            <li><a href="https://fonts.adobe.com/fonts/bree-serif">Bree Serif</a>: posters</li>
+                        </ul>
+                        <p class="specimen bree">Book a session</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="copy">
+                <h2 class="title">Copy and paste</h2>
+                <div class="grid three">
+                    {snippets.map(({ title, note, code }) => (
+                        <div class="card snippet">
+                            <h3>{title}</h3>
+                            <p>{note}</p>
+                            <pre tabindex="0"><code set:text={code} /></pre>
+                            <button type="button" class="button" data-copy={code}>Copy</button>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </main>
+
+        <p id="toast" role="status"></p>
+    </body>
+</html>
+
+<script>
+    const toast = document.querySelector<HTMLElement>("#toast")!;
+    let timer: number;
+
+    document
+        .querySelectorAll<HTMLButtonElement>("[data-copy]")
+        .forEach((button) => {
+            button.addEventListener("click", async () => {
+                const text = button.dataset.copy!;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    toast.textContent = text.startsWith("#")
+                        ? `Copied ${text}`
+                        : "Copied";
+                } catch {
+                    toast.textContent = "Couldn't copy";
+                }
+                clearTimeout(timer);
+                timer = window.setTimeout(() => (toast.textContent = ""), 2000);
+            });
+        });
+</script>
+
+<style is:global set:html={photographyCss}></style>
+
+<style>
+    :global(*) {
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    :global(html) {
+        scroll-behavior: smooth;
+        scroll-padding-top: 1.5rem;
+    }
+
+    body {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: clamp(1rem, 4vw, 3rem);
+        background: var(--page);
+        color: var(--ink);
+        font: 400 1rem/1.5 "IBM Plex Sans", sans-serif;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    a {
+        color: var(--link);
+        text-underline-offset: 0.2em;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    .title {
+        font: 700 2.25rem/1.1 "Bricolage Grotesque", sans-serif;
+        letter-spacing: -0.02em;
+    }
+
+    h1.title {
+        font-size: clamp(2.75rem, 8vw, 4.5rem);
+    }
+
+    .title:not(.photo)::after,
+    .bar {
+        content: "";
+        display: flex;
+        width: 1.75em;
+        height: 0.17em;
+        margin: 0.3em 0 0.5em;
+        border-radius: 1em;
+        overflow: hidden;
+        background: var(--accent);
+    }
+
+    .bar {
+        width: 3em;
+    }
+
+    .bar i {
+        flex: 1;
+    }
+
+    .sample {
+        font-size: 2rem;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        margin-top: 1rem;
+        font-weight: 600;
+    }
+
+    section {
+        margin-top: 4rem;
+    }
+
+    .grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        min-width: 0;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        background: var(--card);
+    }
+
+    h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    h3 ~ ul:not(.list) {
+        margin-top: 1rem;
+    }
+
+    .list {
+        padding-left: 1.25rem;
+        list-style: disc;
+    }
+
+    .list li + li {
+        margin-top: 0.5rem;
+    }
+
+    strong {
+        font-weight: 600;
+    }
+
+    .logos {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    }
+
+    .stage {
+        display: grid;
+        place-items: center;
+        height: 12rem;
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+    }
+
+    .stage img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 1.25rem;
+        object-fit: contain;
+    }
+
+    .logos p {
+        font-size: 0.875rem;
+    }
+
+    .files {
+        display: flex;
+        gap: 1rem;
+        margin-top: 0.25rem;
+    }
+
+    .swatches {
+        display: grid;
+        gap: 1.25rem 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    }
+
+    .swatches p,
+    .modes p {
+        font-size: 0.875rem;
+    }
+
+    [data-copy] {
+        cursor: pointer;
+    }
+
+    .swatches button {
+        display: block;
+        width: 100%;
+        height: 5rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+    }
+
+    .modes {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    }
+
+    .modes li {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .split {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .split button {
+        width: 2.75rem;
+        height: 3rem;
+        padding: 0;
+        border: 1px solid var(--line);
+    }
+
+    .split button:first-child {
+        border-radius: 0.5rem 0 0 0.5rem;
+        border-right: 0;
+    }
+
+    .split button:last-child {
+        border-radius: 0 0.5rem 0.5rem 0;
+        border-left: 0;
+    }
+
+    .specimen {
+        margin: 0.75rem 0;
+    }
+
+    .display {
+        font: 700 3rem/1.05 "Bricolage Grotesque", sans-serif;
+        letter-spacing: -0.02em;
+    }
+
+    .sans {
+        font-size: 1.25rem;
+    }
+
+    .bree {
+        margin-top: 1.25rem;
+        font: 400 2.5rem/1.1 "Bree Serif", serif;
+    }
+
+    .pairs {
+        display: grid;
+        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    }
+
+    .pairs li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        font-weight: 500;
+    }
+
+    .snippet {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    pre {
+        width: 100%;
+        max-height: 20rem;
+        margin: 1rem 0;
+        padding: 1rem;
+        overflow: auto;
+        border-radius: 0.5rem;
+        background: var(--page);
+        font-size: 0.8125rem;
+    }
+
+    .button {
+        margin-top: auto;
+        padding: 0.625rem 1rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: var(--brand-primary);
+        color: #fff;
+        font: inherit;
+    }
+
+    #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.5rem;
+        transform: translateX(-50%);
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        background: var(--ink);
+        color: var(--page);
+        font-weight: 500;
+    }
+
+    #toast:empty {
+        visibility: hidden;
+    }
+
+    @media (min-width: 48rem) {
+        .two {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .three {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        :global(html) {
+            scroll-behavior: auto;
+        }
+    }
+</style>

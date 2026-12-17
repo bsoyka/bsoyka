@@ -1,0 +1,10 @@
+{
+  "name": "brand",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  // Cloudflare Access protects *.bensoyka.net, but not these other addresses,
+  // so keep them off.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "brand.bensoyka.net", "custom_domain": true }],
+}
