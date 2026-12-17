@@ -43,6 +43,24 @@ resource "aws_cloudfront_cache_policy" "images" {
   }
 }
 
+# Browsers only load fonts from another site, like the ones in brand.css, when
+# that site allows it. The managed CORS policies look right for this, but leave
+# the header out when a request has a Priority header, which Chromium sends.
+resource "aws_cloudfront_function" "allow_any_origin" {
+  name    = "${local.name_prefix}-allow-any-origin"
+  runtime = "cloudfront-js-2.0"
+  comment = "Lets any site use the files on the assets CDN"
+  publish = true
+
+  code = <<-JS
+    function handler(event) {
+      const response = event.response;
+      response.headers["access-control-allow-origin"] = { value: "*" };
+      return response;
+    }
+  JS
+}
+
 resource "aws_cloudfront_distribution" "assets" {
   enabled             = true
   is_ipv6_enabled     = true
@@ -81,9 +99,10 @@ resource "aws_cloudfront_distribution" "assets" {
     # Managed-CachingOptimized
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6"
 
-    # Managed-SimpleCORS. Browsers only load fonts from another site, like the
-    # ones in brand.css, when that site allows it.
-    response_headers_policy_id = "60669652-455b-4ae9-85a4-c4c02393f86c"
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.allow_any_origin.arn
+    }
   }
 
   ordered_cache_behavior {
