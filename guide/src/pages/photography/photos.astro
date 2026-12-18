@@ -1,0 +1,111 @@
+---
+import Guide from "../../layouts/Guide.astro";
+---
+
+<Guide
+    photography
+    title="Photos"
+    lead="Bright, candid, and true to color. People should look like themselves on a good day, in light that flatters them, without looking edited."
+>
+    <section>
+        <h2 class="title">The look</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="do">
+                    <li>Real skin tones and real colors. If a shirt is navy, it stays navy.</li>
+                    <li>Bright, but with highlights that keep their detail.</li>
+                    <li>Golden hour when I can get it. Open shade when I can't.</li>
+                    <li>Real laughs between the posed ones, and plenty of both.</li>
+                    <li>Minneapolis in the background: the river, the skyline, campus, and the parks.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul class="dont">
+                    <li>Presets that tint everything one color, or fade the blacks.</li>
+                    <li>Heavy skin smoothing or reshaping anyone.</li>
+                    <li>Selective color, or the same pose in every session.</li>
+                    <li>Grain, light leaks, or fake film borders.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Which photos represent the business</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Pick</h3>
+                <ul class="list">
+                    <li>Photos that show the kind of session they're for. A grads poster gets a grad photo.</li>
+                    <li>Recent work, from the last year or two, so it matches what clients will get.</li>
+                    <li>Variety across a set: different people, places, seasons, and times of day.</li>
+                    <li>Some photos where people are looking at each other, not the camera.</li>
+                </ul>
+            </div>
+            <div class="card warm">
+                <h3>What clients agreed to</h3>
+                <p>
+                    My contracts let me use client photos in my portfolio, on my website and social media, and in
+                    printed samples. Paid ads and merch aren't on that list, and neither is licensing a photo to
+                    anyone else.
+                </p>
+                <ul class="list">
+                    <li>No client photos on anything I sell, or in a paid ad, without a model release that covers it.</li>
+                    <li>If a contract says a session is private, it stays out of everything.</li>
+                    <li>Don't put client photos on Unsplash. That's for my own photos of places and things.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Cropping</h2>
+        <div class="card">
+            <div class="table">
+                <table>
+                    <thead><tr><th>Where</th><th>Shape</th><th>Keep in the middle</th></tr></thead>
+                    <tbody>
+                        <tr><td>Instagram post</td><td>4:5</td><td>Faces and words inside the middle 3:4, since the profile grid trims the edges</td></tr>
+                        <tr><td>Instagram story</td><td>9:16</td><td>Clear of the top and bottom 250 px, where the app puts its buttons</td></tr>
+                        <tr><td>Website photo blocks</td><td>Changes with the screen</td><td>Set a focus point (<code>position</code> in <code>site.ts</code>) instead of cropping the file</td></tr>
+                        <tr><td>Posters and cards</td><td>Whatever the piece is</td><td>Faces at least 1 in from any trim edge</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem">Never crop through a joint (a wrist, a knee, or a neck), and give people room to look into.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Words on photos</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>
+                    The first choice is words beside the photo, on a color block. When they have to go on the photo,
+                    put them over the calmest part, in white or black, with no box or shadow behind them. If that
+                    doesn't read, the photo is wrong for the job.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Watermarks</h3>
+                <p>
+                    Galleries don't need one, since Pixieset handles proofing. On social posts, skip it: the handle
+                    is right there. If a photo will travel without my name (a reposted graphic, say), put the icon
+                    and "soyka.photos" small in a corner, at about 70% white.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Photos of me</h2>
+        <div class="card">
+            <p>
+                I'm the brand's face. The finger-guns photo is the friendly one, for the homepage and anything that
+                says hello. "Looking ahead" has a white background, for layouts that need me cut out. Use recent
+                ones, in clothes I'd actually shoot in. They're in <code>src/photos/ben</code> on the website, which
+                leaves my copyright info off them. Credit whoever took them when they're used anywhere else.
+            </p>
+        </div>
+    </section>
+</Guide>

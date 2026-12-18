@@ -1,0 +1,144 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const logoUrl = "https://assets.bensoyka.com/logo/photography";
+const white = "#ffffff";
+const black = "#000000";
+
+const kinds = [
+    { file: "horizontal", name: "Horizontal", use: "The default, for anything wider than it is tall" },
+    { file: "stacked", name: "Stacked", use: "Square spaces, like a poster corner or a sign" },
+    { file: "circle", name: "Circle", use: "Badges, round stickers, and shirt fronts" },
+    { file: "icon", name: "Icon", use: "Profile pictures, favicons, watermarks, and hats" },
+    { file: "header", name: "Header", use: "Website headers and anywhere small, where \"Photography\" would get lost" },
+];
+
+const versions = kinds.flatMap(({ file, name, use }) => [
+    { file: `${file}-on-light`, name, use: "On light backgrounds", background: white, purpose: use },
+    { file: `${file}-on-dark`, name, use: "On dark backgrounds and photos", background: black, purpose: use },
+    { file: `${file}-black`, name: `${name}, black`, use: "One color, like engraving or a stamp", background: white, purpose: use },
+    { file: `${file}-white`, name: `${name}, white`, use: "One color, like embroidery or screen printing", background: black, purpose: use },
+]);
+---
+
+<Guide
+    photography
+    title="Logo"
+    lead="The O in Soyka is a six-color aperture, set in Roca Light with Photography in Journal. The lettering is saved as shapes, so nobody needs those fonts to use it."
+>
+    <section>
+        <h2 class="title">Which one</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="table">
+                    <table>
+                        <thead><tr><th>Logo</th><th>Use it for</th></tr></thead>
+                        <tbody>
+                            {kinds.map(({ name, use }) => <tr><td>{name}</td><td>{use}</td></tr>)}
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 1rem">
+                    Full color is the default. Use the one-color versions when the method can't do six colors
+                    cleanly: embroidery, engraving, stamps, screen printing on a budget, and anything printed in
+                    one ink. One-color logos merge the aperture into one piece, so it cuts and stitches cleanly.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Every version</h3>
+                <ul class="logos">
+                    {
+                        versions.map(({ file, name, use, background }) => (
+                            <li>
+                                <div class="stage" style={`background: ${background}`}>
+                                    <img src={`${logoUrl}/${file}.svg`} alt={`Photography logo, ${name.toLowerCase()}`} loading="lazy" />
+                                </div>
+                                <p><strong>{name}</strong><br />{use}</p>
+                                <p class="files">
+                                    {["svg", "png", "pdf"].map((type) => (
+                                        <a href={`${logoUrl}/${file}.${type}`} aria-label={`Open ${name}, ${use.toLowerCase()}, as ${type.toUpperCase()}`}>{type.toUpperCase()}</a>
+                                    ))}
+                                </p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Space and size</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Clear space</h3>
+                <p>
+                    The horizontal, stacked, circle, and icon files already include their clear space, so place
+                    the whole file and keep everything else outside its box. Don't crop them.
+                </p>
+                <p>
+                    The header logo is cut tight, because website headers set their own padding. Anywhere else,
+                    leave at least half its height clear on every side.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Smallest sizes</h3>
+                <p>"Photography" is the first thing to go. In the horizontal logo it's only about 8% of the file's height, so go to the header logo before it gets that small.</p>
+                <div class="table">
+                    <table>
+                        <thead><tr><th>Logo</th><th>Print</th><th>Screen</th></tr></thead>
+                        <tbody>
+                            <tr><td>Horizontal</td><td>2 in wide</td><td>320 px wide</td></tr>
+                            <tr><td>Stacked</td><td>1.25 in wide</td><td>200 px wide</td></tr>
+                            <tr><td>Circle</td><td>1 in across</td><td>120 px across</td></tr>
+                            <tr><td>Header</td><td>1 in wide</td><td>140 px wide</td></tr>
+                            <tr><td>Icon</td><td>0.25 in</td><td>16 px</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Stitching needs more room: see <a href="/photography/merch/#making">Merch</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">On colors and photos</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="do">
+                    <li>Full color on white, black, or the dark page color (<code>#121416</code>).</li>
+                    <li>On a photo, put the on-dark version over a calm, dark area, like sky or shade. If nothing in the photo is calm, use the white one-color version, or move the logo off the photo.</li>
+                    <li>On a session color, use the white one-color version. On bright yellow, use black.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul class="dont">
+                    <li>Change, reorder, or recolor the six pieces of the aperture.</li>
+                    <li>Stretch, slant, outline, or add a shadow or glow.</li>
+                    <li>Retype "Ben Soyka" or "Photography" in another font.</li>
+                    <li>Put the full-color logo on a mid-tone color or a busy photo.</li>
+                    <li>Merge it with my personal logo, or with another organization's.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Playing with the aperture</h2>
+        <p>The aperture is where the fun goes. These are all fine, because the logo itself stays whole wherever it appears.</p>
+        <div class="grid three">
+            <div class="card">
+                <h3>A window</h3>
+                <p>Show a photo or a skyline through the aperture's opening, like the "through the O" stickers. Keep the ring and its six pieces in place.</p>
+            </div>
+            <div class="card">
+                <h3>Motion</h3>
+                <p>The blades can close and open again, like the easter egg on the website's logo. Keep it under a second, and never loop it.</p>
+            </div>
+            <div class="card">
+                <h3>On its own</h3>
+                <p>The aperture alone can be a die-cut sticker, a pin, a hat, or the dot on a watermark. Add the name nearby when people won't already know whose it is.</p>
+            </div>
+        </div>
+    </section>
+</Guide>

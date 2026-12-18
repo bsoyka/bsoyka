@@ -1,0 +1,292 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import { action, contrast, grade, photographyColors, sessions } from "../../lib/brand";
+
+const white = "#ffffff";
+const black = "#000000";
+const darkPage = "#121416";
+
+const shades = photographyColors.map((color) => ({
+    ...color,
+    deep: (color as { deep?: string }).deep,
+}));
+
+const checks = shades.flatMap(({ name, light, dark, deep }) => [
+    { name: `${name} on white`, text: light, background: white },
+    { name: `Bright ${name.toLowerCase()} on black`, text: dark, background: black },
+    ...(deep ? [{ name: `White on deep ${name.toLowerCase()}`, text: white, background: deep }] : []),
+]);
+---
+
+<Guide
+    photography
+    title="Color"
+    lead="Six colors, taken from the aperture. Each kind of session has one, red is for doing things, and black and white do most of the work."
+>
+    <section>
+        <h2 class="title">The six</h2>
+        <p>
+            Each color comes in three shades. Regular is for light backgrounds, bright is for dark ones,
+            and deep is for big blocks in dark mode, where the regular shade would glare. Select one to copy it.
+        </p>
+        <div class="card">
+            <ul class="modes">
+                {
+                    shades.map(({ name, light, dark, deep }) => (
+                        <li>
+                            <div class="split">
+                                <button type="button" data-copy={light} aria-label={`Copy ${name}, ${light}`} style={`background: ${light}`} />
+                                <button type="button" data-copy={dark} aria-label={`Copy bright ${name.toLowerCase()}, ${dark}`} style={`background: ${dark}`} />
+                                {deep && <button type="button" data-copy={deep} aria-label={`Copy deep ${name.toLowerCase()}, ${deep}`} style={`background: ${deep}`} />}
+                            </div>
+                            <p>
+                                <strong>{name}</strong><br />
+                                <code>{light}</code> / <code>{dark}</code>{deep && <> / <code>{deep}</code></>}
+                            </p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">One for each kind of session</h2>
+        <p>
+            A session's color goes on everything about it: its web page, its poster, its Instagram posts, its
+            prep guide, and its contract. Pick by who it's for, not by what looks nice that day.
+        </p>
+        <div class="grid two">
+            <div>
+                <h3>Light</h3>
+                <ul class="blocks">
+                    {
+                        sessions.map(({ name, color, light }) => (
+                            <li class="bsp" style={`background: ${light.background}; color: ${light.ink}`}>
+                                <span class="head">{name}</span>
+                                <span>{color}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+            <div>
+                <h3>Dark</h3>
+                <ul class="blocks">
+                    {
+                        sessions.map(({ name, color, dark }) => (
+                            <li class="bsp" style={`background: ${dark.background}; color: ${dark.ink}`}>
+                                <span class="head">{name}</span>
+                                <span class="soft">Deep {color.toLowerCase()}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="grid two" style="margin-top: 1rem">
+            <div class="card">
+                <h3>Yellow is different</h3>
+                <p>
+                    Regular yellow (<code>#c09000</code>) looks brown in a big block, so grads always use bright
+                    yellow with black text. In thin lines and small type on white, bright yellow disappears, so use
+                    black text with a yellow shape beside it instead.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Two kinds left over</h3>
+                <p>
+                    Weddings use magenta, like events. Anything for the whole business, or for several kinds of
+                    session at once, uses all six (the bar) or just black and white.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Red means do something</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>
+                    Red (<code>{action.light}</code>) isn't a session. It's for buttons on hover, links that need a
+                    push, error messages, and the one thing on a poster I want people to do. Use it once per design.
+                </p>
+                <p class="bsp demo">
+                    <span class="btn">Plan a session</span>
+                    <span class="btn hover">Plan a session</span>
+                </p>
+                <p style="font-size: 0.875rem">Buttons are black, and turn red on hover.</p>
+            </div>
+            <div class="card">
+                <h3>On contracts</h3>
+                <p>
+                    Blue and red mean may and may not, with a tick or a cross beside each line so they still work
+                    in black and white. That holds on every document, whatever its accent color.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">All six together</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>
+                    The six colors side by side, in the same order every time, mean "Ben Soyka Photography."
+                    It runs along the bottom of the website and under titles in this guide, and belongs on anything for the whole business, like the back of a business card.
+                </p>
+                <ul class="list">
+                    <li>Equal stripes, in this order: purple, blue, yellow, orange, red, and magenta.</li>
+                    <li>Full width along one edge, or short under a title. Never as a frame around something.</li>
+                    <li>The bright shades on black, and the regular shades on white.</li>
+                    <li>About 1/40 of the short side of a print piece: a 0.05 in stripe on a business card, and 0.3 in on an 11 × 17 poster.</li>
+                </ul>
+            </div>
+            <div class="card bsp onblack">
+                <div class="footer-sample">
+                    <span class="pagebar" aria-hidden="true">
+                        {photographyColors.map(({ dark }) => <i style={`background: ${dark}`} />)}
+                    </span>
+                    <p>© Ben Soyka Photography</p>
+                </div>
+                <p class="note">Like the website's footer</p>
+                <h3 class="title photo" style="margin-top: 1.5rem; color: #fff">
+                    Under a title
+                    <span class="bar" aria-hidden="true">
+                        {photographyColors.map(({ dark }) => <i style={`background: ${dark}`} />)}
+                    </span>
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Black, white, and gray</h2>
+        <div class="card">
+            <div class="table">
+                <table>
+                    <thead><tr><th>Use</th><th>Light</th><th>Dark</th></tr></thead>
+                    <tbody>
+                        <tr><td>Page</td><td><code>#ffffff</code></td><td><code>#121416</code></td></tr>
+                        <tr><td>Text</td><td><code>#000000</code></td><td><code>#f2f3f4</code></td></tr>
+                        <tr><td>Secondary text</td><td><code>#54575b</code></td><td><code>#a5a9ae</code></td></tr>
+                        <tr><td>Lines</td><td><code>#d5d7da</code></td><td><code>#34373b</code></td></tr>
+                        <tr><td>Panels</td><td><code>#f3f4f4</code></td><td><code>#1a1d20</code></td></tr>
+                        <tr><td>Footer, title bands</td><td colspan="2"><code>#000000</code>, in both modes</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem">
+                These are the website's, in <code>src/styles.css</code> there. Photography doesn't use the paper,
+                sand, or tinted cards from my personal brand.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Contrast</h2>
+        <p>Small text needs 4.5 and big text (24 px, or 19 px bold) needs 3. These are worked out from brand.json, so they stay right if a color changes.</p>
+        <ul class="pairs">
+            {
+                checks.map(({ name, text, background }) => {
+                    const ratio = contrast(text, background);
+                    return (
+                        <li style={`color: ${text}; background: ${background}`}>
+                            <span>{name}</span>
+                            <span>{ratio.toFixed(1)} · {grade(ratio)}</span>
+                        </li>
+                    );
+                })
+            }
+        </ul>
+    </section>
+
+    <section>
+        <h2 class="title">In print</h2>
+        <div class="card warm">
+            <p>
+                There are no CMYK or Pantone values yet, and screens and paper disagree most about bright yellow
+                and magenta. Until there's a printed swatch I've approved, send printers the hex codes, ask for a
+                proof, and compare it with the website on my phone at full brightness. Write the values that
+                worked here, so the next order matches.
+            </p>
+        </div>
+    </section>
+</Guide>
+
+<style>
+    .blocks {
+        display: grid;
+    }
+
+    .blocks li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 1.1rem 1rem;
+    }
+
+    .blocks .head {
+        font-size: 1.75rem;
+    }
+
+    .demo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 3rem;
+        padding: 0 1.25rem;
+        background: #000;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .btn.hover {
+        background: var(--photo-red);
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .btn {
+            background: #f2f3f4;
+            color: #000;
+        }
+
+        .btn.hover {
+            background: #b2211e;
+            color: #fff;
+        }
+    }
+
+    .onblack {
+        background: #000;
+        color: #fff;
+    }
+
+    .footer-sample {
+        background: #000;
+    }
+
+    .footer-sample .pagebar {
+        height: 0.6rem;
+    }
+
+    .footer-sample p {
+        padding: 1rem 0;
+        font-size: 0.875rem;
+    }
+
+    .soft {
+        opacity: 0.8;
+    }
+
+    .note {
+        color: #a5a9ae;
+        font-size: 0.875rem;
+    }
+</style>

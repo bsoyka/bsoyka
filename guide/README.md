@@ -10,10 +10,15 @@ Cloudflare Access only lets me in.
   publishes it at `assets.bensoyka.com/brand.json` and rebuilds my website, which uses it too.
 - **Logos:** change them in [`logos`](../logos). The guide loads them from `assets.bensoyka.com`, so
   it shows new ones once they're published, without another deploy.
-- **Everything else:** `src/pages/index.astro`
+- **The personal brand and how the two fit together:** `src/pages/index.astro`
+- **Photography:** one page per topic in `src/pages/photography`, listed in `src/lib/pages.ts`
+- **The frame around every page:** `src/layouts/Guide.astro`
 
-The colors inside the logos are separate, in [`logos/colors.json`](../logos/colors.json). Photography's
-colors and fonts come from its [design guide](../photography/design-guide.md).
+Photography's session colors (`photographySessions`) and action color (`photographyAction`) are
+in `brand.json` too, so soyka.photos and `studio` read the same values as the guide. Contrast
+numbers on the color page are worked out from them on each build.
+
+The colors inside the logos are separate, in [`logos/colors.json`](../logos/colors.json).
 
 ## Commands
 
