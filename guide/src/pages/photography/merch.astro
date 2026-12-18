@@ -3,55 +3,43 @@ import Guide from "../../layouts/Guide.astro";
 
 const logoUrl = "https://assets.bensoyka.com/logo/photography";
 
-// Ideas to sell. Each builds on a sticker or line that already exists, so the look is proven.
+// Ideas to sell, as on the design canvas. Golden o'clock, Properly exposed, Ten below, and Finger guns were dropped.
 const ideas = [
-    {
-        name: "Golden o'clock",
-        from: "Sticker 19",
-        what: "A clock face where the hour before sunset is filled in yellow. The aperture is the pin in the middle.",
-        how: "Tee or crewneck, chest print in two or three inks",
-    },
     {
         name: "Four kinds of light",
         from: "The sunrise, golden hour, blue hour, and night sticker set",
         what: "The same skyline four times, stacked, each in its light, labeled with the time it happens.",
-        how: "Back print on a tee, with the aperture small on the front. The set comes as matching stickers.",
+        how: "Back print on a natural tee, with the aperture small on the front. The set comes as matching stickers.",
     },
     {
         name: "Okay, one more",
-        from: "Sticker 17",
-        what: "What every photographer says, in big Bricolage. A tiny aperture on the sleeve.",
-        how: "Tee in one ink. The cheapest to make and the easiest joke to get.",
+        from: "What I actually say at sessions",
+        what: "The line small on the chest, and on the back three times, fading, with the header logo under it.",
+        how: "Indigo tee in one white ink. Still a maybe: the layout needs another pass.",
     },
     {
-        name: "Only a little awkward small talk",
-        from: "The website",
-        what: "The line, set like a menu item or a warning label.",
-        how: "Tee or tote. Funnier on a tote.",
+        name: "Nutrition label tote",
+        from: "The website's \"only a little awkward small talk\"",
+        what: "A portrait session set as a nutrition label: good light 100%, real laughs plenty, awkward small talk only a little.",
+        how: "Natural canvas tote, one black ink.",
     },
     {
-        name: "Skyline through the aperture",
-        from: "Stickers 25 and 33",
-        what: "Minneapolis seen through the aperture's opening, with the six pieces as the frame.",
-        how: "Chest print or a 3 in patch. The most \"brand\" of the set, and still not just a logo.",
+        name: "Session receipt tote",
+        from: "The pricing page",
+        what: "A receipt from a session: golden hour, laughs, blinks deleted, outfit change free. Total: worth it.",
+        how: "Natural canvas tote, black ink on a white patch.",
     },
     {
-        name: "Ten below",
-        from: "Sticker 13",
-        what: "A camera in a hat and scarf, for the photographer who shoots in January anyway.",
-        how: "Crewneck or beanie patch, for winter",
+        name: "Contact sheet tote",
+        from: "The \"pick your favorites\" step",
+        what: "A contact sheet of drawn frames in the session colors, two circled in grease pencil.",
+        how: "Natural canvas tote, full color. Drawn frames, never real photos.",
     },
     {
-        name: "Properly exposed",
-        from: "Sticker 20",
-        what: "A histogram drawn as a mountain range in the six colors, with \"properly exposed\" under it.",
-        how: "Tee. A joke photographers get first, and everyone else asks about.",
-    },
-    {
-        name: "Finger guns",
-        from: "Sticker 29 and the homepage",
-        what: "Me, as a simple drawing, doing the finger guns from the homepage photo.",
-        how: "Die-cut sticker and an enamel pin. Probably too personal for a shirt.",
+        name: "Where the light is good",
+        from: "The places I shoot",
+        what: "A simple map of the river through Minneapolis, with numbered spots in the session colors and a key.",
+        how: "Natural canvas tote, or a poster. The spots are a sketch until I pick the real ones.",
     },
 ];
 ---
@@ -68,6 +56,7 @@ const ideas = [
                 <ul class="list">
                     <li><strong>T-shirts, indigo and black:</strong> the circle logo on the front, the horizontal logo across the back.</li>
                     <li><strong>Crewneck, black:</strong> the horizontal logo on the front.</li>
+                    <li><strong>Hat:</strong> the horizontal logo embroidered on the front.</li>
                 </ul>
                 <p>These are the working uniform. Keep them as they are, and add to them rather than replacing them.</p>
             </div>
@@ -104,7 +93,7 @@ const ideas = [
 
     <section>
         <h2 class="title">Ideas to sell</h2>
-        <p>Each of these grows out of something already on the sticker canvas, so the drawing mostly exists.</p>
+        <p>The design canvas has a drawing of each. The text jokes stay on totes and tees, never stickers.</p>
         <ul class="grid two">
             {
                 ideas.map(({ name, from, what, how }) => (
@@ -121,10 +110,9 @@ const ideas = [
             <div class="card">
                 <h3>Small things</h3>
                 <ul class="list">
-                    <li><strong>Lens cloth</strong> printed with the bar. Cheap, useful, and every client with glasses keeps it.</li>
-                    <li><strong>Hat:</strong> the aperture embroidered in one color on the front, and "soyka.photos" small on the back.</li>
-                    <li><strong>Tote:</strong> one of the text jokes, in one ink, on natural canvas.</li>
-                    <li><strong>Sticker sheets:</strong> the four kinds of light, or one of each session.</li>
+                    <li><strong>Lens cloth:</strong> 6 × 6 in, the header logo and the bar, maybe with a short line. The wording isn't picked yet.</li>
+                    <li><strong>Hat to sell:</strong> the aperture embroidered in one color on the front, so it's different from the horizontal-logo hat I wear.</li>
+                    <li><strong>Sticker sheets:</strong> the four kinds of light.</li>
                 </ul>
             </div>
             <div class="card">
@@ -146,7 +134,7 @@ const ideas = [
                 <h3>Embroidery</h3>
                 <ul class="list">
                     <li>Lettering at least 0.25 in tall, and lines at least 0.05 in thick, or they stitch badly.</li>
-                    <li>"Photography" is about 8% of the horizontal logo's height, so stitched, the horizontal logo has to be about 8.5 in wide. On a chest or a hat, use the icon or the header logo instead.</li>
+                    <li>"Photography" is about 8% of the horizontal logo's height, so at hat size it's under the 0.25 in minimum and stitches as a blur. My hat has it anyway; for new pieces, check a stitched sample, or use the icon or the header logo.</li>
                     <li>The header logo on a hat front: about 4 in wide.</li>
                     <li>The one-color versions, always. Order a stitched sample before a run.</li>
                 </ul>
