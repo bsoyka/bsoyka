@@ -113,11 +113,12 @@ const highlights = [
             <div class="card">
                 <h3>Messages to one person</h3>
                 <p>Plain email from ben@soyka.photos, no designed template, ending with the photography signature. It's the only one of my signatures that links to soyka.photos instead of bensoyka.com.</p>
-                <pre><code>Ben Soyka (he/him)
-Ben Soyka Photography
-soyka.photos | Instagram</code></pre>
-                <p>In HTML, "Ben Soyka" is bold, "(he/him)" is italic, "Ben Soyka Photography" and "soyka.photos" link to the website, and "Instagram" links to @soykaphotos. The plain-text version writes the link out as instagram.com/soykaphotos.</p>
-                <p>No images, fonts, or colors, so it takes on the reader's own email font and never shows up as an attachment. In a thread, replies after the first end with just "Best, Ben."</p>
+                <div class="sig">
+                    <img src="https://assets.bensoyka.com/logo/photography/signature.svg" alt="Ben Soyka Photography signature logo" />
+                    <p><strong>Ben Soyka</strong> <em>(he/him)</em><br /><u>Ben Soyka Photography</u><br /><u>soyka.photos</u> | <u>Instagram</u></p>
+                </div>
+                <p>The signature logo (<code>signature.svg</code> in the photography logos) sits to the left of the three lines. It has its own white circle, so its black ring still shows in dark mode. "Ben Soyka Photography" and "soyka.photos" link to the website, and "Instagram" links to @soykaphotos. The plain-text version drops the logo and writes the link out as instagram.com/soykaphotos.</p>
+                <p>No fonts or colors of its own, so the words take on the reader's email font. In a thread, replies after the first end with just "Best, Ben."</p>
                 </div>
             <div class="card">
                 <h3>The email list</h3>
@@ -180,5 +181,24 @@ soyka.photos | Instagram</code></pre>
 
     pre {
         white-space: pre-wrap;
+    }
+
+    .sig {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.75rem 0;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+
+    .sig img {
+        flex: none;
+        width: 3.5rem;
+        height: 3.5rem;
     }
 </style>
