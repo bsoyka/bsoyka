@@ -2,6 +2,11 @@
 import Guide from "../../layouts/Guide.astro";
 import { sessions } from "../../lib/brand";
 
+// The photography signature exactly as it is in my mail app's settings
+const signatureHtml = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;color:inherit"><tr>
+<td style="padding:0 14px 0 0;vertical-align:middle"><img src="https://assets.bensoyka.com/logo/photography/signature.png" width="64" height="64" alt="" style="display:block;border:0"></td>
+<td style="font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;vertical-align:middle"><b style="font-size:16px">Ben Soyka</b> <i>(he/him)</i><br>Ben Soyka Photography<br><a href="https://www.soyka.photos/?utm_source=signature&amp;utm_medium=email&amp;utm_content=photography" style="color:inherit;text-decoration:underline">soyka.photos</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.instagram.com/soykaphotos/" style="color:inherit;text-decoration:underline">@soykaphotos</a></td></tr></table>`;
+
 const highlights = [
     ...sessions.map(({ name, light }) => ({ name, ...light })),
     { name: "Prices", background: "#000000", ink: "#ffffff" },
@@ -114,17 +119,27 @@ const highlights = [
                 <h3>Messages to one person</h3>
                 <p>Plain email from ben@soyka.photos, no designed template, ending with the photography signature. It's the only one of my signatures that links to soyka.photos instead of bensoyka.com.</p>
                 <div class="sig">
-                    <img src="https://assets.bensoyka.com/logo/photography/signature.svg" alt="Ben Soyka Photography signature logo" />
-                    <p><strong>Ben Soyka</strong> <em>(he/him)</em><br /><u>Ben Soyka Photography</u><br /><u>soyka.photos</u> | <u>@soykaphotos</u></p>
+                    <img src="https://assets.bensoyka.com/logo/photography/signature.svg" width="64" height="64" alt="Ben Soyka Photography signature logo" />
+                    <p><b>Ben Soyka</b> <i>(he/him)</i><br />Ben Soyka Photography<br /><u>soyka.photos</u>&nbsp;&nbsp;|&nbsp;&nbsp;<u>@soykaphotos</u></p>
                 </div>
-                <p>The signature logo (<code>signature.svg</code> in the photography logos) sits to the left of the three lines. It has its own white circle, so its black ring still shows in dark mode. "Ben Soyka Photography" and "soyka.photos" link to the website, and "@soykaphotos" links to the Instagram account. The plain-text version drops the logo.</p>
-                <p>No fonts or colors of its own, so the words take on the reader's email font. In a thread, replies after the first end with just "Best, Ben."</p>
+                <ul class="list">
+                    <li>The logo is <code>signature.png</code> at 64 × 64 px, loaded from assets.bensoyka.com, 14 px to the left of the words. It has its own white circle, so its black ring still shows in dark mode.</li>
+                    <li>Text is IBM Plex Sans, which my mail client uses, falling back to Helvetica or Arial for readers without it. It's 14 px on 20 px lines, with my name at 16 px bold.</li>
+                    <li>"soyka.photos" links to the website tagged <code>utm_source=signature&amp;utm_medium=email&amp;utm_content=photography</code>, and "@soykaphotos" links to Instagram. "Ben Soyka Photography" isn't a link.</li>
+                    <li>Links take the text color, underlined, so the signature looks right in light and dark mail apps.</li>
+                    <li>In a thread, replies after the first end with just "Best, Ben."</li>
+                </ul>
+                <details>
+                    <summary>The HTML</summary>
+                    <pre><code set:text={signatureHtml} /></pre>
+                    <button type="button" class="button" data-copy={signatureHtml}>Copy</button>
+                </details>
                 </div>
             <div class="card">
                 <h3>The email list</h3>
                 <ul class="list">
                     <li>One EmailOctopus list, with a tag for each thing people asked to hear about. Only send what their tags cover.</li>
-                    <li>A black band with the header logo in white, the bar under it, then a white body in Arial or Helvetica (email can't count on Plex).</li>
+                    <li>A black band with the header logo in white, the bar under it, then a white body in the same fonts as the signature: Plex, falling back to Helvetica or Arial.</li>
                     <li>One message, one button. Black button, white text.</li>
                     <li>Subject lines in my voice and specific: "Studio headshots are back: March 7."</li>
                 </ul>
@@ -191,14 +206,30 @@ const highlights = [
         padding: 0.75rem;
         border: 1px solid var(--line);
         border-radius: 0.5rem;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 0.875rem;
-        line-height: 1.4;
+        font: 14px/20px "IBM Plex Sans", Helvetica, Arial, sans-serif;
+    }
+
+    .sig b {
+        font-size: 16px;
     }
 
     .sig img {
         flex: none;
-        width: 3.5rem;
-        height: 3.5rem;
+        width: 64px;
+        height: 64px;
+        margin-right: 2px;
+    }
+
+    details {
+        margin-top: 0.75rem;
+    }
+
+    code {
+        overflow-wrap: anywhere;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
     }
 </style>
