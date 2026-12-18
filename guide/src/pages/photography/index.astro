@@ -1,0 +1,144 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import { photographyPages } from "../../lib/pages";
+import { action, sessions } from "../../lib/brand";
+
+const logoUrl = "https://assets.bensoyka.com/logo/photography";
+---
+
+<Guide
+    photography
+    title="Ben Soyka Photography"
+    lead="Portraits for grads, seniors, and families, plus events and headshots, in Minneapolis. It should feel bright, friendly, and a little goofy, and never sloppy."
+>
+    <section>
+        <h2 class="title">Five rules</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>1. Photos first</h3>
+                <p>The work is the photos. Layouts, colors, and words are there to frame them. If a design would look the same with a stock photo in it, it isn't done.</p>
+            </div>
+            <div class="card">
+                <h3>2. One color for each kind of session</h3>
+                <p>Anything about one kind of session uses that session's color, from its web page to its contract to its poster. All six colors together mean the whole business: the logo, the bar, business cards, and merch.</p>
+            </div>
+            <div class="card">
+                <h3>3. Flat and square</h3>
+                <p>Solid blocks of color, black, and white. No gradients, shadows, outlines, or rounded corners. Photos and color run to the edge.</p>
+            </div>
+            <div class="card">
+                <h3>4. Sounds like me</h3>
+                <p>First person, short, and specific, with a joke when there's room for one. Never a joke at a client's expense, and never vague about money.</p>
+            </div>
+            <div class="card warm">
+                <h3>5. Play around the logo, not with it</h3>
+                <p>The aperture can turn into a skyline window, a sticker, or an animation. The lettering, the colors inside the aperture, and their order stay as they are.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">At a glance</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Sessions and colors</h3>
+                <ul class="glance">
+                    {
+                        sessions.map(({ name, color, light }) => (
+                            <li class="bsp" style={`background: ${light.background}; color: ${light.ink}`}>
+                                <span class="head">{name}</span>
+                                <span>{color}</span>
+                            </li>
+                        ))
+                    }
+                    <li class="bsp" style={`background: ${action.light}; color: #fff`}>
+                        <span class="head">Doing things</span>
+                        <span>{action.name}</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Basics</h3>
+                <div class="table">
+                    <table>
+                        <tbody>
+                            <tr><th>Name</th><td>Ben Soyka Photography. "Soyka Photos" is fine where space is tight, never "BSP" in public.</td></tr>
+                            <tr><th>Website</th><td>soyka.photos (people type it without "www")</td></tr>
+                            <tr><th>Instagram</th><td>@soykaphotos</td></tr>
+                            <tr><th>Email</th><td>ben@soyka.photos</td></tr>
+                            <tr><th>Galleries</th><td>gallery.soyka.photos, on Pixieset</td></tr>
+                            <tr><th>Titles</th><td>Bricolage Grotesque Bold</td></tr>
+                            <tr><th>Everything else</th><td>IBM Plex Sans</td></tr>
+                            <tr><th>Default logo</th><td>Horizontal. Header logo when it's small.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="stage" style="background: #fff; margin-top: 1rem">
+                    <img src={`${logoUrl}/horizontal-on-light.svg`} alt="Ben Soyka Photography logo" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Pages</h2>
+        <ul class="grid three">
+            {
+                photographyPages.slice(1).map(({ href, name, about }) => (
+                    <li class="card">
+                        <h3><a href={href}>{name}</a></h3>
+                        <p>{about}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+
+    <section>
+        <h2 class="title">Where things live</h2>
+        <p>Every color and logo comes from one place, so nothing needs changing in two spots.</p>
+        <div class="card">
+            <div class="table">
+                <table>
+                    <thead><tr><th>What</th><th>Where</th><th>Feeds</th></tr></thead>
+                    <tbody>
+                        <tr><td>Colors and fonts</td><td><code>assets/brand.json</code> in bsoyka/bsoyka</td><td>This guide, soyka.photos (on each build), and contracts</td></tr>
+                        <tr><td>Logos</td><td><code>logos</code> in bsoyka/bsoyka, published to assets.bensoyka.com</td><td>Everything. Don't edit <code>assets/logo</code> by hand.</td></tr>
+                        <tr><td>Website copy and photos</td><td>bsoyka/soyka.photos</td><td>www.soyka.photos and the links page in my Instagram bio</td></tr>
+                        <tr><td>Contracts, quotes, and releases</td><td>bsoyka/studio</td><td>The PDFs clients sign</td></tr>
+                        <tr><td>Design ideas</td><td>The "business cards and stickers" and "homepage directions" design canvases in Claude</td><td>Drafts. Once one is picked, its rules come here.</td></tr>
+                        <tr><td>Galleries and booking</td><td>Pixieset</td><td>gallery.soyka.photos and headshot booking</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Still to decide</h2>
+        <ul class="list prose">
+            <li>Which merch to make first, and the lens cloth's wording. The card and the first stickers are picked (see Print).</li>
+            <li>Print values for the six colors (CMYK or Pantone). Until there's a printed swatch to check against, ask every printer for a proof.</li>
+            <li>Whether merch is sold online, at events, or both. The merch page covers each.</li>
+        </ul>
+    </section>
+</Guide>
+
+<style>
+    .glance {
+        display: grid;
+        gap: 0;
+        margin-top: 1rem;
+    }
+
+    .glance li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 0.9rem 1rem;
+    }
+
+    .glance .head {
+        font-size: 1.5rem;
+    }
+</style>

@@ -1,0 +1,14 @@
+---
+// The six-color bar from the logo's aperture, in brand.json's order
+import { barColors } from "../lib/brand";
+
+interface Props {
+    /** "title" sits under a heading; "page" runs full width, like the website's footer */
+    kind?: "title" | "page";
+}
+const { kind = "title" } = Astro.props;
+---
+
+<span class={kind === "page" ? "pagebar" : "bar"} aria-hidden="true">
+    {barColors.map((name) => <i style={`background: var(--photo-${name})`} />)}
+</span>

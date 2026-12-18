@@ -1,0 +1,235 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import { sessions } from "../../lib/brand";
+
+// The photography signature exactly as it is in my mail app's settings
+const signatureHtml = `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;color:inherit"><tr>
+<td style="padding:0 14px 0 0;vertical-align:middle"><img src="https://assets.bensoyka.com/logo/photography/signature.png" width="64" height="64" alt="" style="display:block;border:0"></td>
+<td style="font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;vertical-align:middle"><b style="font-size:16px">Ben Soyka</b> <i>(he/him)</i><br>Ben Soyka Photography<br><a href="https://www.soyka.photos/?utm_source=signature&amp;utm_medium=email&amp;utm_content=photography" style="color:inherit;text-decoration:underline">soyka.photos</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.instagram.com/soykaphotos/" style="color:inherit;text-decoration:underline">@soykaphotos</a></td></tr></table>`;
+
+const highlights = [
+    ...sessions.map(({ name, light }) => ({ name, ...light })),
+    { name: "Prices", background: "#000000", ink: "#ffffff" },
+    { name: "Reviews", background: "#000000", ink: "#ffffff" },
+];
+---
+
+<Guide
+    photography
+    title="Online"
+    lead="The website is the source of truth. Everything else online points back to it, and says the same thing in a smaller space."
+>
+    <section>
+        <h2 class="title">Instagram</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Sizes</h3>
+                <div class="table">
+                    <table>
+                        <tbody>
+                            <tr><th>Post</th><td>1080 × 1350 px (4:5). Keep faces and words in the middle 1013 px, which the profile grid shows.</td></tr>
+                            <tr><th>Carousel</th><td>Every slide the same size as the first, so 4:5 throughout</td></tr>
+                            <tr><th>Story, reel</th><td>1080 × 1920 px (9:16). Nothing important in the top or bottom 250 px.</td></tr>
+                            <tr><th>Profile photo</th><td>The icon, full color on black, so it reads at the size of a fingernail</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <h3>The grid</h3>
+                <ul class="list">
+                    <li>Mostly photos. No more than one graphic in every six posts.</li>
+                    <li>Graphics (price changes, open studio dates, announcements) use their session's color, a Bricolage headline, and no photo filter.</li>
+                    <li>Carousels: the strongest photo first, then the story of the session. Five to ten slides.</li>
+                    <li>Pin three posts: a favorite recent session, prices, and how to book.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem">
+            <h3>Highlight covers</h3>
+            <p>A color square with the name in Bricolage, or the icon on black. No outline icons.</p>
+            <ul class="covers">
+                {
+                    highlights.map(({ name, background, ink }) => (
+                        <li>
+                            <span class="bsp head" style={`background: ${background}; color: ${ink}`}>{name.split(" ")[0]}</span>
+                            <small>{name}</small>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+
+        <div class="grid two" style="margin-top: 1rem">
+            <div class="card">
+                <h3>What to post</h3>
+                <ul class="list">
+                    <li><strong>Sessions:</strong> a carousel within two weeks of delivering the gallery, with the client's OK and a tag if they want one.</li>
+                    <li><strong>Behind the scenes:</strong> a story from the session itself: the location, the light, the outtake.</li>
+                    <li><strong>Useful:</strong> what to wear, when sunset is, the best spots on campus by season.</li>
+                    <li><strong>Openings:</strong> studio headshot dates, grad season, and fall family sessions, about a month ahead.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Captions</h3>
+                <ul class="list">
+                    <li>One or two short lines in my voice, then the details.</li>
+                    <li>A plain next step at the end: "Grad sessions are open for spring. Link in bio."</li>
+                    <li>Three to five specific hashtags at the end, like #minneapolisphotographer or #umngrad. None in the sentences.</li>
+                    <li>Write alt text for every photo: who, where, and what's happening.</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top: 1rem">
+            The bio links to <code>soyka.photos/links</code>, which already lists every kind of session. Keep the bio to one line about what I do, and where.
+        </p>
+    </section>
+
+    <section>
+        <h2 class="title">Google Business Profile</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>Most local searches end here, not on Instagram, so it gets the same care as the website.</p>
+                <ul class="list">
+                    <li><strong>Name:</strong> exactly "Ben Soyka Photography," with nothing added.</li>
+                    <li><strong>Category:</strong> Photographer, plus Portrait studio and Event photographer if Google offers them.</li>
+                    <li><strong>Area:</strong> a service area (Minneapolis and Saint Paul), and no street address, to match the website.</li>
+                    <li><strong>Services:</strong> the five kinds of session, with the same "From" prices as the website.</li>
+                    <li><strong>Logo:</strong> the icon. <strong>Cover:</strong> a recent session photo in landscape.</li>
+                    <li><strong>Hours:</strong> by appointment.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Keeping it alive</h3>
+                <ul class="list">
+                    <li>Add five or so new photos a month, the same ones going to Instagram.</li>
+                    <li>Ask for a review in the email that delivers the final gallery, with a direct link.</li>
+                    <li>Answer every review within a week, in my voice, by name.</li>
+                    <li>Change prices here on the same day they change on the website.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Email</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Messages to one person</h3>
+                <p>Plain email from ben@soyka.photos, no designed template, ending with the photography signature. It's the only one of my signatures that links to soyka.photos instead of bensoyka.com.</p>
+                <div class="sig">
+                    <img src="https://assets.bensoyka.com/logo/photography/signature.svg" width="64" height="64" alt="Ben Soyka Photography signature logo" />
+                    <p><b>Ben Soyka</b> <i>(he/him)</i><br />Ben Soyka Photography<br /><u>soyka.photos</u>&nbsp;&nbsp;|&nbsp;&nbsp;<u>@soykaphotos</u></p>
+                </div>
+                <ul class="list">
+                    <li>The logo is <code>signature.png</code> at 64 × 64 px, loaded from assets.bensoyka.com, 14 px to the left of the words. It has its own white circle, so its black ring still shows in dark mode.</li>
+                    <li>The font list starts with IBM Plex Sans, so it shows in Plex on my computer, but no font is sent with the email: most readers see Helvetica or Arial. It's 14 px on 20 px lines, with my name at 16 px bold.</li>
+                    <li>"soyka.photos" links to the website tagged <code>utm_source=signature&amp;utm_medium=email&amp;utm_content=photography</code>, and "@soykaphotos" links to Instagram. "Ben Soyka Photography" isn't a link.</li>
+                    <li>Links take the text color, underlined, so the signature looks right in light and dark mail apps.</li>
+                    <li>In a thread, replies after the first end with just "Best, Ben."</li>
+                </ul>
+                <details>
+                    <summary>The HTML</summary>
+                    <pre><code set:text={signatureHtml} /></pre>
+                    <button type="button" class="button" data-copy={signatureHtml}>Copy</button>
+                </details>
+                </div>
+            <div class="card">
+                <h3>The email list</h3>
+                <ul class="list">
+                    <li>One EmailOctopus list, with a tag for each thing people asked to hear about. Only send what their tags cover.</li>
+                    <li>A black band with the header logo in white, the bar under it, then a white body with the same font list as the signature. Most readers will see Helvetica or Arial, so check how it looks in those.</li>
+                    <li>One message, one button. Black button, white text.</li>
+                    <li>Subject lines in my voice and specific: "Studio headshots are back: March 7."</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Everywhere else</h2>
+        <div class="grid three">
+            <div class="card">
+                <h3>Facebook</h3>
+                <p>Same profile photo, name, and bio as Instagram. Share session posts there too; it's where parents of seniors and grads are.</p>
+            </div>
+            <div class="card">
+                <h3>Unsplash</h3>
+                <p>My own photos of places and things, under @bsoyka. Never clients. Their license lets anyone use the photos for anything.</p>
+            </div>
+            <div class="card">
+                <h3>The website</h3>
+                <p>When something here changes, change the website first. Its README says where each thing lives.</p>
+            </div>
+        </div>
+    </section>
+</Guide>
+
+<style>
+    .covers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .covers li {
+        display: grid;
+        justify-items: center;
+        gap: 0.35rem;
+    }
+
+    .covers .head {
+        display: grid;
+        place-items: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 50%;
+        font-size: 0.95rem;
+        letter-spacing: -0.03em;
+    }
+
+    .covers small {
+        font-size: 0.75rem;
+    }
+
+    pre {
+        white-space: pre-wrap;
+    }
+
+    .sig {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.75rem 0;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        font: 14px/20px "IBM Plex Sans", Helvetica, Arial, sans-serif;
+    }
+
+    .sig b {
+        font-size: 16px;
+    }
+
+    .sig img {
+        flex: none;
+        width: 64px;
+        height: 64px;
+        margin-right: 2px;
+    }
+
+    details {
+        margin-top: 0.75rem;
+    }
+
+    code {
+        overflow-wrap: anywhere;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+</style>

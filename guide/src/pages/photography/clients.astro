@@ -1,0 +1,160 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const steps = [
+    {
+        name: "Inquiry",
+        where: "Website form, Instagram DM, or email",
+        look: "Reply the same day if I can, in plain email. Answer their question first, then offer a 20-minute chat.",
+    },
+    {
+        name: "Quote",
+        where: "studio",
+        look: "The message studio writes, pasted into an email. Prices exactly as the tool gives them.",
+    },
+    {
+        name: "Contract",
+        where: "studio, as a PDF they can sign on screen",
+        look: "The session's color, from the list below. Sent with the prep guide.",
+    },
+    {
+        name: "Invoice",
+        where: "Stripe",
+        look: "Icon as the logo, black as the brand color, and red as the accent. Line items named the same way as the quote.",
+    },
+    {
+        name: "Prep guide",
+        where: "A one-page PDF",
+        look: "In the session's color: what to wear, when to arrive, where we're meeting, and the weather plan.",
+    },
+    {
+        name: "Session",
+        where: "In person",
+        look: "The uniform from the merch page. A thank-you card and two stickers at the end.",
+    },
+    {
+        name: "Proofing gallery",
+        where: "Pixieset",
+        look: "A short email: how many to pick, how the gallery fee works, and by when.",
+    },
+    {
+        name: "Final gallery",
+        where: "Pixieset",
+        look: "The email that delivers it asks for a Google review, with a direct link, and says I'd love a tag if they post.",
+    },
+    {
+        name: "After",
+        where: "Email list, if they opted in",
+        look: "Only what their tags cover. Nothing else.",
+    },
+];
+
+const accents = [
+    ["Portrait contract, grads", "Yellow (bright, as a bar and tint, with black text)"],
+    ["Portrait contract, seniors", "Orange"],
+    ["Portrait contract, families and couples", "Purple"],
+    ["Portrait contract, not tied to one kind", "Black, with the six-color bar across the top"],
+    ["Headshot terms", "Blue"],
+    ["Event and wedding contracts", "Magenta"],
+    ["Changes, releases, license, and free sessions", "Black"],
+];
+---
+
+<Guide
+    photography
+    title="Clients"
+    lead="Every step from the first message to the review. Each one should look like it came from the same person, and say plainly what happens next."
+>
+    <section>
+        <h2 class="title">Step by step</h2>
+        <div class="card">
+            <div class="table">
+                <table>
+                    <thead><tr><th>Step</th><th>Where</th><th>How it looks</th></tr></thead>
+                    <tbody>
+                        {steps.map(({ name, where, look }) => <tr><td>{name}</td><td>{where}</td><td>{look}</td></tr>)}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Contracts and releases</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>
+                    Made by <code>studio</code>, which handles the wording, the prices, and the colors. The title
+                    is in Bricolage, the rest in Plex, with the logo at the top and the icon in the footer. Each
+                    document's accent color colors the bar across the top of every page, its headings, and the tint
+                    behind the details.
+                </p>
+                <p>
+                    Everything still has to work printed in black and white, which is why may and may not get a
+                    tick and a cross, not just blue and red.
+                </p>
+            </div>
+            <div class="card">
+                <div class="table">
+                    <table>
+                        <thead><tr><th>Document</th><th>Accent</th></tr></thead>
+                        <tbody>
+                            {accents.map(([doc, color]) => <tr><td>{doc}</td><td>{color}</td></tr>)}
+                        </tbody>
+                    </table>
+                </div>
+                <p style="margin-top: 0.75rem; font-size: 0.875rem">
+                    Pick the kind of portrait with <code>--for grads</code>, <code>seniors</code>, or
+                    <code>families</code> when making a portrait contract.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Emails I send every time</h2>
+        <p>Plain email, in my voice. These are the bones; each one gets the client's name and one specific line about them.</p>
+        <div class="grid two">
+            <div class="card">
+                <h3>Booked</h3>
+                <p><strong>Subject:</strong> You're booked for May 8</p>
+                <p>The date, time, and place. The contract and prep guide, attached. When the rest is due. "Reply with any questions, even small ones."</p>
+            </div>
+            <div class="card">
+                <h3>The day before</h3>
+                <p><strong>Subject:</strong> See you tomorrow at 7 p.m.</p>
+                <p>Where exactly to meet, with a map link. The weather call, if it's close. My phone number.</p>
+            </div>
+            <div class="card">
+                <h3>Proofs are ready</h3>
+                <p><strong>Subject:</strong> Your photos are here (pick your favorites)</p>
+                <p>The gallery link, how many are included, the price of more, and when I need their picks.</p>
+            </div>
+            <div class="card">
+                <h3>Final gallery</h3>
+                <p><strong>Subject:</strong> Your finished photos</p>
+                <p>The link, how long the gallery stays up, how to order prints, and a link to leave a review.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Pixieset</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="list">
+                    <li>The header logo on light, at gallery.soyka.photos.</li>
+                    <li>A plain white or black theme, with the closest bold sans Pixieset offers for titles.</li>
+                    <li>Cover photo: the client's strongest photo, with a focus point on their face.</li>
+                    <li>Gallery names like "Maya's grad photos," not file names or dates.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <p>
+                    Pixieset can't match the website exactly, and that's fine. Keep it quiet and white, so the
+                    photos are the loudest thing on the page.
+                </p>
+            </div>
+        </div>
+    </section>
+</Guide>
