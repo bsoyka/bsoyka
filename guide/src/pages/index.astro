@@ -11,6 +11,11 @@ import {
     roles,
 } from "../lib/brand";
 
+const personal = fonts.personal;
+
+// A font's page on Google Fonts, from its name
+const googleFonts = (name: string) => `https://fonts.google.com/specimen/${name.replaceAll(" ", "+")}`;
+
 // The published logos, so the guide always shows and links to the live files
 const logoUrl = "https://assets.bensoyka.com/logo";
 
@@ -43,8 +48,9 @@ const logos = {
 const css = `${cssVariables}
 
 :root {
-  --brand-font-display: "${fonts.display.name}", "${fonts.sans.name}", sans-serif;
-  --brand-font-sans: "${fonts.sans.name}", sans-serif;
+  --brand-font-display: "${personal.display.name}", "${personal.sans.name}", sans-serif;
+  --brand-font-sans: "${personal.sans.name}", sans-serif;
+  --brand-font-mono: "${personal.mono.name}", ui-monospace, monospace;
 }`;
 
 const rendercv = `design:
@@ -57,18 +63,18 @@ const rendercv = `design:
     links: "${colors.primary.hex}"
   typography:
     font_family:
-      body: ${fonts.sans.name}
-      name: ${fonts.display.name}
-      headline: ${fonts.sans.name}
-      connections: ${fonts.sans.name}
-      section_titles: ${fonts.display.name}`;
+      body: ${personal.sans.name}
+      name: ${personal.display.name}
+      headline: ${personal.sans.name}
+      connections: ${personal.sans.name}
+      section_titles: ${personal.display.name}`;
 
 const snippets = [
-    { title: "Personal CSS", note: "For websites. Load both fonts separately.", code: css },
+    { title: "Personal CSS", note: "For websites. Load the fonts separately.", code: css },
     { title: "Photography CSS", note: "The six photography colors, in light and dark.", code: photographyCss },
     {
         title: "RenderCV",
-        note: `For my CV. The fonts folder needs a bold file whose family name is exactly "${fonts.display.name}", or titles fall back to a serif font.`,
+        note: `For my CV. The fonts folder needs a bold file whose family name is exactly "${personal.display.name}", or titles fall back to a serif font.`,
         code: rendercv,
     },
 ];
@@ -89,7 +95,7 @@ const snippets = [
                         <ul class="list">
                             <li>Personal uses a couple of colors. Photography uses all six.</li>
                             <li>Photography's logo and colors never change to match. They're on stickers, hats, and shirts that people already know.</li>
-                            <li>Both brands use Bricolage Grotesque for titles and IBM Plex Sans for other text. Photography's logo keeps its own lettering.</li>
+                            <li>Each brand has its own title font: Funnel Display for personal, Gabarito for photography. Both use IBM Plex Sans for other text and JetBrains Mono for code. Photography's logo keeps its own lettering, and the personal wordmark keeps Bricolage Grotesque.</li>
                             <li>When photography shows up in personal things, it brings its own logo and the six-color bar.</li>
                             <li>Never merge the logos or put the six colors on anything that isn't about photography.</li>
                         </ul>
@@ -158,14 +164,23 @@ const snippets = [
 
                     <div class="grid two">
                         <div class="card">
-                            <h3>{fonts.display.name}</h3>
+                            <h3>{personal.display.name}</h3>
                             <p class="specimen display">Side quests<br />0123456789</p>
-                            <p>{fonts.display.use}. Free from <a href="https://fonts.google.com/specimen/Bricolage+Grotesque">Google Fonts</a>.</p>
+                            <p>{personal.display.use}. Free from <a href={googleFonts(personal.display.name)}>Google Fonts</a>.</p>
                         </div>
                         <div class="card">
-                            <h3>{fonts.sans.name}</h3>
+                            <h3>{personal.sans.name}</h3>
                             <p class="specimen sans">Photographing people, launching rockets, and building open-source software.</p>
-                            <p>{fonts.sans.use}. Free from <a href="https://fonts.google.com/specimen/IBM+Plex+Sans">Google Fonts</a>.</p>
+                            <p>{personal.sans.use}. Free from <a href={googleFonts(personal.sans.name)}>Google Fonts</a>.</p>
+                        </div>
+                        <div class="card">
+                            <h3>{personal.mono.name}</h3>
+                            <p class="specimen mono">studio quote --for grads<br />0O 1lI 2Z 5S</p>
+                            <p>{personal.mono.use}. Free from <a href={googleFonts(personal.mono.name)}>Google Fonts</a>.</p>
+                        </div>
+                        <div class="card">
+                            <h3>The wordmark</h3>
+                            <p>"Ben Soyka" in the logo is {fonts.wordmark.name}, outlined. It's part of the logo, not a font to type in: always use the logo files, and set every other title in {personal.display.name}.</p>
                         </div>
                     </div>
 

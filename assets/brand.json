@@ -131,15 +131,53 @@
     }
   ],
   "fonts": {
+    "personal": {
+      "display": {
+        "name": "Funnel Display",
+        "weights": [700],
+        "use": "Titles and big numbers, always bold"
+      },
+      "sans": {
+        "name": "IBM Plex Sans",
+        "weights": [300, 400, 500, 600, 700],
+        "use": "Everything else"
+      },
+      "mono": {
+        "name": "JetBrains Mono",
+        "weights": [400, 500],
+        "use": "Code, commands, and tabular figures"
+      }
+    },
+    "photography": {
+      "display": {
+        "name": "Gabarito",
+        "weights": [700],
+        "use": "Headlines, big numbers, prices, and quotes, always bold"
+      },
+      "sans": {
+        "name": "IBM Plex Sans",
+        "weights": [300, 400, 500, 600, 700],
+        "use": "Everything else"
+      },
+      "mono": {
+        "name": "JetBrains Mono",
+        "weights": [400, 500],
+        "use": "Code, commands, and tabular figures"
+      }
+    },
+    "wordmark": {
+      "name": "Bricolage Grotesque",
+      "use": "Outlined in the personal wordmark only. Never live text"
+    },
     "display": {
       "name": "Bricolage Grotesque",
       "weights": [700],
-      "use": "Titles and big numbers, always bold"
+      "use": "Old shape, kept until the website and soyka.photos read fonts.personal and fonts.photography. Then delete"
     },
     "sans": {
       "name": "IBM Plex Sans",
       "weights": [300, 400, 500, 600, 700],
-      "use": "Everything else"
+      "use": "Old shape, kept until the website and soyka.photos read fonts.personal and fonts.photography. Then delete"
     }
   },
   "photographySessions": [

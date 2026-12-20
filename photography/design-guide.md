@@ -16,5 +16,5 @@ The logo's lettering is saved as shapes, so these are only needed to redraw it.
 - "Ben Soyka": [Roca](https://fonts.adobe.com/fonts/roca) Light
 - "Photography": [Journal](https://fonts.adobe.com/fonts/journal) OT Ultra
 
-Everything else uses [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)
+Everything else uses [Gabarito](https://fonts.google.com/specimen/Gabarito)
 Bold for titles and [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) for text.

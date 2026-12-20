@@ -1,11 +1,13 @@
 ---
 // The frame for every page of the guide: fonts, colors, the two-level menu, and the
 // copy-on-click toast. Pages fill in the middle.
-import "@fontsource/bricolage-grotesque/latin-700.css";
+import "@fontsource/funnel-display/latin-700.css";
+import "@fontsource/gabarito/latin-700.css";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-sans/latin-400-italic.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
 import { cssVariables, photographyCss } from "../lib/brand";
 import { photographyPages } from "../lib/pages";
 import Bar from "../components/Bar.astro";
@@ -103,6 +105,17 @@ const logoUrl = "https://assets.bensoyka.com/logo";
 </script>
 
 <style is:global>
+    /* Each brand's display font. Photography pages, and photography samples on any
+       page, take Gabarito; everything else takes Funnel Display. */
+    :root {
+        --display: "Funnel Display", sans-serif;
+        --photo-display: "Gabarito", sans-serif;
+    }
+
+    body.photography {
+        --display: var(--photo-display);
+    }
+
     * {
         box-sizing: border-box;
         margin: 0;
@@ -195,8 +208,13 @@ const logoUrl = "https://assets.bensoyka.com/logo";
 
     /* Titles */
     .title {
-        font: 700 2.25rem/1.1 "Bricolage Grotesque", sans-serif;
+        font: 700 2.25rem/1.1 var(--display);
         letter-spacing: -0.02em;
+    }
+
+    /* A photography title on a personal page still gets the photography font */
+    .title.photo {
+        font-family: var(--photo-display);
     }
 
     h1.title {
@@ -488,12 +506,16 @@ const logoUrl = "https://assets.bensoyka.com/logo";
     }
 
     .display {
-        font: 700 3rem/1.05 "Bricolage Grotesque", sans-serif;
+        font: 700 3rem/1.05 var(--display);
         letter-spacing: -0.02em;
     }
 
     .sans {
         font-size: 1.25rem;
+    }
+
+    .mono {
+        font: 400 1.25rem/1.5 "JetBrains Mono", ui-monospace, monospace;
     }
 
     .sample {
@@ -555,7 +577,7 @@ const logoUrl = "https://assets.bensoyka.com/logo";
     }
 
     .bsp .head {
-        font: 700 1em/1 "Bricolage Grotesque", sans-serif;
+        font: 700 1em/1 var(--photo-display);
         letter-spacing: -0.04em;
     }
 
