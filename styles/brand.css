@@ -5,10 +5,10 @@
    Everything here is in a layer, so a page's own styles always win. */
 
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Funnel Display";
   font-weight: 700;
   font-display: swap;
-  src: url("font/bricolage-grotesque-700.woff2") format("woff2");
+  src: url("font/funnel-display-700.woff2") format("woff2");
 }
 
 @font-face {
@@ -44,6 +44,13 @@
   font-weight: 400;
   font-display: swap;
   src: url("font/jetbrains-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("font/jetbrains-mono-500.woff2") format("woff2");
 }
 
 @layer brand {

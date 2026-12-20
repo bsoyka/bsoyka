@@ -1,0 +1,174 @@
+---
+import Guide from "../../layouts/Guide.astro";
+---
+
+<Guide
+    photography
+    title="Print"
+    lead="Paper is where most people meet the business for the first time: a card at a session, a sticker on a laptop, a poster on a campus board. Every piece should say what it is, who it's from, and where to go next."
+>
+    <section>
+        <h2 class="title">Every print job</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Files</h3>
+                <ul class="list">
+                    <li>PDF, with the logo placed from its PDF or SVG file, never a screenshot.</li>
+                    <li>Photos at 300 pixels per inch at the printed size. 150 is the floor for posters seen from a few feet away.</li>
+                    <li>0.125 in of bleed past every trimmed edge, so color runs off the page.</li>
+                    <li>Words and faces at least 0.125 in inside the trim (0.25 in on posters).</li>
+                    <li>Fonts embedded, or turned into shapes.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Before ordering</h3>
+                <ul class="list">
+                    <li>Ask for a proof, and check yellow and magenta against the website. See <a href="/photography/color/">Color</a>.</li>
+                    <li>Scan every QR code from the proof, on two phones.</li>
+                    <li>Check the price and dates against the website the day you order.</li>
+                    <li>Read it out loud once. Typos hide in big type.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="qr">
+        <h2 class="title">QR codes and links</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="list">
+                    <li>Always say where it goes, in words, next to the code: "soyka.photos/grads."</li>
+                    <li>Black on white, with a white border as wide as four of its squares. At least 0.75 in across, and 1.25 in on posters.</li>
+                    <li>Point it at a page on soyka.photos, never straight at Pixieset or cal.com, so the link can change without reprinting.</li>
+                    <li>Tag every printed link, so the website's analytics can tell which piece brought someone in.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Tagging</h3>
+                <p>Add <code>utm_source</code> for where it was and <code>utm_campaign</code> for what it was. Keep the names short and lowercase.</p>
+                <pre><code>soyka.photos/grads?utm_source=poster&amp;utm_campaign=grads-2027
+soyka.photos/links?utm_source=card
+soyka.photos/headshots?utm_source=sticker&amp;utm_campaign=four-kinds-of-light</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Business cards</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>
+                    One card for every kind of session, so I'm never carrying five stacks. Standard 3.5 × 2 in,
+                    on thick stock (16 pt or more) with a soft-touch matte finish, like the last Vistaprint run.
+                </p>
+                <ul class="list">
+                    <li><strong>Front:</strong> black, with the logo in the bright colors (E1 on the canvas).</li>
+                    <li><strong>Back:</strong> my name, ben@soyka.photos, soyka.photos, @soykaphotos, and a QR code to the links page, with the bar along one edge.</li>
+                    <li>Leave a little open space on the back to write a date or a price, with a fine marker, since ballpoints skip on soft touch.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <p>
+                    Chosen: front E1 and the shared back, on the canvas's "Card and stickers: chosen" page. A different
+                    front for each session is fun, but it's five print runs to keep stocked. If I want that, do it as
+                    stickers instead.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Stickers</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Making them</h3>
+                <ul class="list">
+                    <li>Matte vinyl, so they don't glare in photos of laptops and water bottles.</li>
+                    <li>2–4 in. Three inches is the everyday size.</li>
+                    <li>Die cuts keep at least 0.0625 in of white border around the art, with no thin spikes to peel up.</li>
+                    <li>Every sticker carries the name or the aperture somewhere, even small.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>What makes a good one</h3>
+                <ul class="list">
+                    <li>People should want it for the drawing or the joke, not for the ad. The logo is the signature, not the subject.</li>
+                    <li>Drawings of Minneapolis and its light do best: the skyline, the four kinds of light. Leave the photographer jokes off stickers; they read as corny there.</li>
+                    <li>Collectible sets beat one-offs. The sunrise, golden hour, blue hour, and night set is the model.</li>
+                    <li>First run: the four kinds of light (40–43) and the skyline print (35). The skyline strip (36) is a maybe.</li>
+                    <li>Hand them out at sessions, events, and headshot days. They're the cheapest thing that stays in someone's life.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Posters and flyers</h2>
+        <div>
+            <div class="card">
+                <ul class="list">
+                    <li>11 × 17 in for campus boards. 8.5 × 11 in for flyers.</li>
+                    <li>One session per poster, in its color. A general poster uses black and white with the bar.</li>
+                    <li>One big photo (or none at all), one big line, and one thing to do.</li>
+                    <li>Readable from 10 feet: a headline of 1 in or more, about 72 pt, and nothing under 14 pt.</li>
+                    <li>The price ("From $75") and how many photos, and the QR code.</li>
+                    <li>Check each building's posting rules, and take them down when the dates pass.</li>
+                    <li>Layouts to start from: one big photo, three photos (one big, two small), type only when the date or price is the news, a black menu of all five sessions, or a tear-off flyer tagged <code>utm_source=tearoff</code>.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">At sessions and events</h2>
+        <div class="grid three">
+            <div class="card">
+                <h3>"Photos by" sign</h3>
+                <p>A 5 × 7 or 8 × 10 in sign in a frame, for event tables: "Photos by Ben Soyka Photography," where the gallery will be, and a QR code to sign up to hear when it's ready. In the event's session color, magenta.</p>
+            </div>
+            <div class="card">
+                <h3>Thank-you card</h3>
+                <p>A 4 × 6 in card handed out at the end of a session: thanks, when photos are coming, and two stickers, one to keep and one to give away. The back asks them to send a friend my way.</p>
+            </div>
+            <div class="card">
+                <h3>Prep guide</h3>
+                <p>One printable page per kind of session, in its color: what to wear, when to show up, and where we're going. It's also the PDF I email after booking. See <a href="/photography/clients/">Clients</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">The campus kit</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>For student org headshot days. Everything fits in one tote.</p>
+                <ul class="list">
+                    <li>An 8.5 × 11 in price sheet in a stand: headshots first, then portraits.</li>
+                    <li>Four to six printed photos, 5 × 7 in or larger, one from each kind of session.</li>
+                    <li>A QR sign to the links page, and one for the studio headshot list.</li>
+                    <li>Stickers, business cards, and a sign-up sheet for anyone who'd rather write it down.</li>
+                </ul>
+            </div>
+            <div class="card cool">
+                <h3>Student orgs</h3>
+                <p>
+                    An org's headshot day is the best way to get a group in front of the camera at once. Offer
+                    officers a one-page flyer they can forward, with the date, the price per person, and the
+                    booking link, in headshot blue.
+                </p>
+                <p>
+                    Keep the University of Minnesota's marks (the block M, Goldy, and its colors as a theme)
+                    off my materials unless I've licensed them. Saying "U of M students" in words is fine.
+                </p>
+            </div>
+        </div>
+    </section>
+</Guide>
+
+<style>
+    pre {
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+
+</style>

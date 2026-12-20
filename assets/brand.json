@@ -97,22 +97,26 @@
     {
       "name": "Purple",
       "light": "#593779",
-      "dark": "#8d5fb7"
+      "dark": "#8d5fb7",
+      "deep": "#422a5b"
     },
     {
       "name": "Blue",
       "light": "#0a7596",
-      "dark": "#1cbeef"
+      "dark": "#1cbeef",
+      "deep": "#07536a"
     },
     {
       "name": "Yellow",
       "light": "#c09000",
-      "dark": "#ffc823"
+      "dark": "#ffc823",
+      "deep": "#6b4e00"
     },
     {
       "name": "Orange",
       "light": "#bb4715",
-      "dark": "#ea7543"
+      "dark": "#ea7543",
+      "deep": "#7d2f0e"
     },
     {
       "name": "Red",
@@ -122,19 +126,86 @@
     {
       "name": "Magenta",
       "light": "#af1160",
-      "dark": "#eb3791"
+      "dark": "#eb3791",
+      "deep": "#7a0c43"
     }
   ],
   "fonts": {
+    "personal": {
+      "display": {
+        "name": "Funnel Display",
+        "weights": [700],
+        "use": "Titles and big numbers, always bold"
+      },
+      "sans": {
+        "name": "IBM Plex Sans",
+        "weights": [300, 400, 500, 600, 700],
+        "use": "Everything else"
+      },
+      "mono": {
+        "name": "JetBrains Mono",
+        "weights": [400, 500],
+        "use": "Code, commands, and tabular figures"
+      }
+    },
+    "photography": {
+      "display": {
+        "name": "Gabarito",
+        "weights": [700],
+        "use": "Headlines, big numbers, prices, and quotes, always bold"
+      },
+      "sans": {
+        "name": "IBM Plex Sans",
+        "weights": [300, 400, 500, 600, 700],
+        "use": "Everything else"
+      },
+      "mono": {
+        "name": "JetBrains Mono",
+        "weights": [400, 500],
+        "use": "Code, commands, and tabular figures"
+      }
+    },
+    "wordmark": {
+      "name": "Bricolage Grotesque",
+      "use": "Outlined in the personal wordmark only. Never live text"
+    },
     "display": {
       "name": "Bricolage Grotesque",
       "weights": [700],
-      "use": "Titles and big numbers, always bold"
+      "use": "Old shape, kept until the website and soyka.photos read fonts.personal and fonts.photography. Then delete"
     },
     "sans": {
       "name": "IBM Plex Sans",
       "weights": [300, 400, 500, 600, 700],
-      "use": "Everything else"
+      "use": "Old shape, kept until the website and soyka.photos read fonts.personal and fonts.photography. Then delete"
     }
-  }
+  },
+  "photographySessions": [
+    {
+      "key": "grads",
+      "name": "Grads",
+      "color": "Yellow"
+    },
+    {
+      "key": "seniors",
+      "name": "Seniors",
+      "color": "Orange"
+    },
+    {
+      "key": "families",
+      "name": "Families",
+      "color": "Purple"
+    },
+    {
+      "key": "events",
+      "name": "Events",
+      "color": "Magenta"
+    },
+    {
+      "key": "headshots",
+      "name": "Headshots",
+      "color": "Blue"
+    }
+  ],
+  "photographyAction": "Red"
 }

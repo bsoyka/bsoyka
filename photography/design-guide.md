@@ -1,26 +1,20 @@
 # Ben Soyka Photography
 
-## Fonts
-- Logo primary ("Ben Soyka"): [Roca](https://fonts.adobe.com/fonts/roca) Light
-- Logo secondary ("Photography"): [Journal](https://fonts.adobe.com/fonts/journal) OT Ultra
-- Poster text and website titles: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) Bold
-- Other website text: [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans)
+The full guide is the photography section of the [brand guide](../guide), at
+`brand.bensoyka.net/photography/`. It covers the logo, color, type, photos, voice, print,
+online, merch, and client paperwork.
 
-## Colors
-### For light backgrounds
-- Black: `#000000`
-- Purple: `#593779`
-- Blue: `#0a7596`
-- Yellow: `#c09000`
-- Orange: `#bb4715`
-- Red: `#b2211e`
-- Magenta: `#af1160`
+The values themselves live in [`assets/brand.json`](../assets/brand.json): the six colors
+(`photographyColors`, each with a regular, bright, and deep shade), the color for each kind of
+session (`photographySessions`), and the action color (`photographyAction`). The website,
+the guide, and `studio`'s contracts all read them from there.
 
-### For dark backgrounds
-- White: `#ffffff`
-- Purple: `#8d5fb7`
-- Blue: `#1cbeef`
-- Yellow: `#ffc823`
-- Orange: `#ea7543`
-- Red: `#e14f4c`
-- Magenta: `#eb3791`
+## Logo fonts
+
+The logo's lettering is saved as shapes, so these are only needed to redraw it.
+
+- "Ben Soyka": [Roca](https://fonts.adobe.com/fonts/roca) Light
+- "Photography": [Journal](https://fonts.adobe.com/fonts/journal) OT Ultra
+
+Everything else uses [Gabarito](https://fonts.google.com/specimen/Gabarito)
+Bold for titles and [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) for text.

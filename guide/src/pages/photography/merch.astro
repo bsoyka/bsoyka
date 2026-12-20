@@ -1,0 +1,171 @@
+---
+import Guide from "../../layouts/Guide.astro";
+
+const logoUrl = "https://assets.bensoyka.com/logo/photography";
+
+// Ideas to sell, as on the design canvas. Golden o'clock, Properly exposed, Ten below, and Finger guns were dropped.
+const ideas = [
+    {
+        name: "Four kinds of light",
+        from: "The sunrise, golden hour, blue hour, and night sticker set",
+        what: "The same skyline four times, stacked, each in its light, labeled with the time it happens.",
+        how: "Back print on a natural tee, with the aperture small on the front. The set comes as matching stickers.",
+    },
+    {
+        name: "Okay, one more",
+        from: "What I actually say at sessions",
+        what: "The line small on the chest, and on the back three times, fading, with the header logo under it.",
+        how: "Indigo tee in one white ink. Still a maybe: the layout needs another pass.",
+    },
+    {
+        name: "Nutrition label tote",
+        from: "The website's \"only a little awkward small talk\"",
+        what: "A portrait session set as a nutrition label: good light 100%, real laughs plenty, awkward small talk only a little.",
+        how: "Natural canvas tote, one black ink.",
+    },
+    {
+        name: "Viewfinder",
+        from: "The camera itself",
+        what: "Front: one yellow focus point on the chest. Back: the view through the camera, the skyline at golden hour with focus points and the exposure readout.",
+        how: "Black tee. A maybe, and the one to build on.",
+    },
+];
+---
+
+<Guide
+    photography
+    title="Merch"
+    lead="Two jobs: clothes I wear to sessions, which should be clean and say who I am, and things to sell, which should be fun enough that people want them even if they've never heard of me."
+>
+    <section>
+        <h2 class="title">What I have</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="list">
+                    <li><strong>T-shirts, indigo and black:</strong> the circle logo on the front, the horizontal logo across the back.</li>
+                    <li><strong>Crewneck, black:</strong> the horizontal logo on the front.</li>
+                    <li><strong>Hat:</strong> the horizontal logo embroidered on the front.</li>
+                </ul>
+                <p>These are the working uniform. Keep them as they are, and add to them rather than replacing them.</p>
+            </div>
+            <div class="card">
+                <div class="stage" style="background: #1f2a44">
+                    <img src={`${logoUrl}/circle-on-dark.svg`} alt="Circle logo, as on the shirt fronts" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Wearing it vs. selling it</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>For me (and a second shooter)</h3>
+                <ul class="list">
+                    <li>Logo-led: the circle or horizontal logo, nothing else.</li>
+                    <li>Black, indigo, or white blanks. Nothing that changes a photo's colors when I'm standing near the subject.</li>
+                    <li>No big back prints on anything I'd wear to an event where I should blend in.</li>
+                </ul>
+            </div>
+            <div class="card warm">
+                <h3>To sell</h3>
+                <ul class="list">
+                    <li>The idea comes first: Minneapolis, light, or a photographer joke. The brand is the signature, small, on the sleeve, the back of the neck, or under the art.</li>
+                    <li>Every design still uses only the six colors, black, and white, and my two fonts.</li>
+                    <li>Each one should work as a sticker too, so the same art does two jobs.</li>
+                    <li>No client photos: my contracts say I won't sell them. No University of Minnesota marks either, unless licensed.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Ideas to sell</h2>
+        <p>The design canvas has a drawing of each. The text jokes stay on totes and tees, never stickers.</p>
+        <ul class="grid two">
+            {
+                ideas.map(({ name, from, what, how }) => (
+                    <li class="card">
+                        <h3>{name}</h3>
+                        <p>{what}</p>
+                        <p><strong>As:</strong> {how}</p>
+                        <p class="from">From: {from}</p>
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="grid two" style="margin-top: 1rem">
+            <div class="card">
+                <h3>Small things</h3>
+                <ul class="list">
+                    <li><strong>Lens cloth:</strong> 6 × 6 in, "Clean lens. Good light. Can't lose.", with the header logo and the bar.</li>
+                    <li><strong>Hat to sell:</strong> the aperture embroidered in one color on the front, so it's different from the horizontal-logo hat I wear.</li>
+                    <li><strong>Sticker sheets:</strong> the four kinds of light, and maybe the four seasons.</li>
+                    <li><strong>Still exploring:</strong> things built on my own city photos (never client photos), the "Duck, duck, gray card" tee, and the long idea list on the canvas. Ruled out: pins, patches, beanies, an art print, a camera strap, "Ope," and Sunny 16.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Blanks</h3>
+                <p>Keep the range small so the designs look like a set:</p>
+                <ul class="list">
+                    <li>Black and indigo, like the shirts I have.</li>
+                    <li>Natural or white, for designs with black ink and color.</li>
+                    <li>One heather gray, for the winter designs.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="making">
+        <h2 class="title">Making it</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Embroidery</h3>
+                <ul class="list">
+                    <li>Lettering at least 0.25 in tall, and lines at least 0.05 in thick, or they stitch badly.</li>
+                    <li>"Photography" is about 8% of the horizontal logo's height, so at hat size it's under the 0.25 in minimum and stitches as a blur. My hat has it anyway; for new pieces, check a stitched sample, or use the icon or the header logo.</li>
+                    <li>The header logo on a hat front: about 4 in wide.</li>
+                    <li>The one-color versions, always. Order a stitched sample before a run.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Printing</h3>
+                <ul class="list">
+                    <li>Screen printing charges by ink, so plan designs in one to three colors and save all six for the bar or the aperture.</li>
+                    <li>Direct-to-garment or DTF printing handles full color, and suits small runs and print-on-demand.</li>
+                    <li>On dark blanks, use the bright shades, and the on-dark or white logo.</li>
+                    <li>Chest print about 3.5–4 in wide, back print about 10–12 in wide.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Selling it</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Ways to do it</h3>
+                <ul class="list">
+                    <li><strong>Print-on-demand shop:</strong> no stock and no upfront cost, but less profit per item and less control over the blanks. A good way to test which designs sell.</li>
+                    <li><strong>Small batches:</strong> screen printed, sold at events, and from a page on the website. More profit, but I hold the stock.</li>
+                    <li>Start with print-on-demand, and move a design to a batch once it proves itself.</li>
+                </ul>
+            </div>
+            <div class="card warm">
+                <h3>Before the first sale</h3>
+                <ul class="list">
+                    <li>Minnesota doesn't charge sales tax on most clothing, hats included. Stickers, totes, pins, and lens cloths are taxable.</li>
+                    <li>Selling taxable things means a Minnesota sales tax permit, unless a platform collects the tax for me. Check with the Department of Revenue, or an accountant, before launching.</li>
+                    <li>Keep merch money separate in the books from session money.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</Guide>
+
+<style>
+    .from {
+        color: var(--muted);
+        font-size: 0.875rem;
+    }
+</style>

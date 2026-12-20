@@ -1,0 +1,152 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import { sessions } from "../../lib/brand";
+
+const families = sessions.find(({ key }) => key === "families")!;
+const grads = sessions.find(({ key }) => key === "grads")!;
+---
+
+<Guide
+    photography
+    title="Type and layout"
+    lead="Two fonts, set big and tight, on flat blocks of color. The website is the reference: when this page and the site disagree, the site is probably right and this page needs fixing."
+>
+    <section>
+        <h2 class="title">Fonts</h2>
+        <div class="grid two">
+            <div class="card">
+                <h3>Gabarito Bold</h3>
+                <p class="specimen display tight">Let's catch the sunset.</p>
+                <p>Headlines, big numbers, prices, and quotes. Always bold, always tight. Free from <a href="https://fonts.google.com/specimen/Gabarito">Google Fonts</a>.</p>
+            </div>
+            <div class="card">
+                <h3>IBM Plex Sans</h3>
+                <p class="specimen sans">The hour before sunset is usually the best light of the day. If you want it in your photos, let's plan around it.</p>
+                <p>Everything else, at 400, with 500 for menus, 600 for buttons and emphasis. Free from <a href="https://fonts.google.com/specimen/IBM+Plex+Sans">Google Fonts</a>.</p>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 1rem">
+            <p>
+                Roca Light and Journal are only in the logo. Don't use them for anything else, even a headline
+                that "matches the logo." When a tool can't load either font (Pixieset, Stripe, email), use the
+                closest bold sans for titles and a plain sans like Arial for the rest.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Sizes</h2>
+        <p>From the website. Print pieces scale them up or down together, keeping the same steps between them.</p>
+        <div class="card">
+            <div class="table">
+                <table>
+                    <thead><tr><th>What</th><th>Font</th><th>Size</th><th>Spacing</th></tr></thead>
+                    <tbody>
+                        <tr><td>Page title</td><td>Gabarito</td><td>88–168 px (84 px max on phones)</td><td>Letters −0.035 em, lines 0.85</td></tr>
+                        <tr><td>Section heading</td><td>Gabarito</td><td>42–62 px</td><td>Letters −0.03 em, lines 1</td></tr>
+                        <tr><td>Quote, card title</td><td>Gabarito</td><td>26–46 px</td><td>Letters −0.02 em, lines 1.1</td></tr>
+                        <tr><td>Intro text</td><td>Plex</td><td>21–23 px</td><td>Lines 1.45</td></tr>
+                        <tr><td>Body</td><td>Plex</td><td>19 px (17 px on phones)</td><td>Lines 1.55</td></tr>
+                        <tr><td>Menus, footer</td><td>Plex 500</td><td>17 px</td><td>Normal</td></tr>
+                        <tr><td>Buttons</td><td>Plex 600</td><td>Body size, 52 px tall</td><td>Normal</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="grid two" style="margin-top: 1rem">
+            <div class="card">
+                <h3>Writing it out</h3>
+                <ul class="list">
+                    <li>Sentence case everywhere, headlines included. Capitals only start sentences and names.</li>
+                    <li>Headlines end with a period when they're a sentence ("You did it."), and without one when they're a label ("Grads").</li>
+                    <li>Curly quotes and apostrophes. On the website, type straight ones and <code>typeset.ts</code> fixes them.</li>
+                    <li>Keep short phrases like "U of M" and "45 minutes" on one line.</li>
+                    <li>Balanced headlines: no single word left alone on the last line.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Prices and numbers</h3>
+                <ul class="list">
+                    <li>Whole dollars with no ".00": $75, not $75.00.</li>
+                    <li>"From $75" for a starting price, never "starting at" or "as low as."</li>
+                    <li>Numerals for prices, times, and photo counts. Words are fine for a joke ("Fifty-five bucks").</li>
+                    <li>Times like 7:30 p.m. and 10 a.m., with no ":00" on the hour, and "noon" for 12 p.m. Dates like May 8, 2027, adding the weekday when people need to plan around it.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Layout</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="do">
+                    <li>Full-bleed color blocks and photos, edge to edge.</li>
+                    <li>Square corners on everything: photos, buttons, cards, and stickers' artwork (a die-cut edge can be rounded).</li>
+                    <li>Photo beside words, swapping sides as you go down, like the session pages.</li>
+                    <li>Tight gaps between photos (8–12 px on screen, about 1/16 in in print), and lots of room around words.</li>
+                    <li>Black bands for titles and footers when a page has no session color.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul class="dont">
+                    <li>Gradients, shadows, glows, or outlines.</li>
+                    <li>Rounded cards or pill buttons.</li>
+                    <li>More than one session color in a design, except for the bar or a menu of all five.</li>
+                    <li>Text over the busy part of a photo.</li>
+                    <li>Decorative fonts, stock icons, or clip art. Draw it, or leave it out.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Looks like this</h2>
+        <div class="grid two">
+            <div class="bsp sample-block" style={`background: ${families.light.background}; color: ${families.light.ink}`}>
+                <p class="head big">Families</p>
+                <p>Everybody in the photo, for once. Couples, too.</p>
+                <p><strong>From $75, with 5 finished photos.</strong> <u>See prices</u></p>
+            </div>
+            <div class="bsp sample-block" style={`background: ${grads.light.background}; color: ${grads.light.ink}`}>
+                <p class="head big">Grads</p>
+                <p>You did it. Let's get some proof.</p>
+                <p class="bsp"><span class="btn">Plan a session</span></p>
+            </div>
+        </div>
+        <p style="margin-top: 0.75rem; font-size: 0.875rem">Prices in these samples are examples. The real ones live in <code>studio</code> and on the website.</p>
+    </section>
+</Guide>
+
+<style>
+    .tight {
+        letter-spacing: -0.02em;
+    }
+
+    .sample-block {
+        padding: 2rem 1.5rem;
+        min-height: 16rem;
+    }
+
+    .sample-block p + p {
+        margin-top: 0.75rem;
+        max-width: 22rem;
+        font-size: 1.125rem;
+    }
+
+    .big {
+        font-size: clamp(3rem, 7vw, 5rem);
+        letter-spacing: -0.035em;
+        line-height: 0.85;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 3rem;
+        padding: 0 1.25rem;
+        background: #000;
+        color: #fff;
+        font-weight: 600;
+    }
+</style>

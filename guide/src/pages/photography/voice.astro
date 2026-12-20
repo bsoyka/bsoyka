@@ -1,0 +1,152 @@
+---
+import Guide from "../../layouts/Guide.astro";
+import { sessions } from "../../lib/brand";
+
+// From the website's src/data/site.ts. Copied here as examples, not as the source.
+const taglines: Record<string, string> = {
+    grads: "You did it. Let's get some proof.",
+    seniors: "Picture day, but fun this time.",
+    families: "Everybody in the photo, for once. Couples, too.",
+    events: "You enjoy it. I'll get the photos.",
+    headshots: "Five minutes. Fifty-five bucks. Two photos.",
+};
+---
+
+<Guide
+    photography
+    title="Voice"
+    lead="I write like I talk at a session: friendly, quick, a little goofy, and clear about what happens next. People should feel like they already know me before we meet."
+>
+    <section>
+        <h2 class="title">Taglines</h2>
+        <ul class="grid">
+            {
+                sessions.map(({ key, name, light }) => (
+                    <li class="bsp tag" style={`background: ${light.background}; color: ${light.ink}`}>
+                        <span class="name">{name}</span>
+                        <span class="head line">{taglines[key]}</span>
+                    </li>
+                ))
+            }
+        </ul>
+        <p style="margin-top: 1rem">
+            They work because each one names the real worry or the real moment, then turns it around in a few
+            words. New lines should do the same. Some patterns that work:
+        </p>
+        <div class="grid three">
+            <div class="card"><h3>"X, but Y"</h3><p>Picture day, but fun this time.</p></div>
+            <div class="card"><h3>"For once"</h3><p>Everybody in the photo, for once.</p></div>
+            <div class="card"><h3>Short and counted</h3><p>Five minutes. Fifty-five bucks. Two photos.</p></div>
+            <div class="card"><h3>A question you'd laugh at</h3><p>Still using your dorm move-in photo on LinkedIn?</p></div>
+            <div class="card"><h3>Honest about the awkward part</h3><p>Only a little awkward small talk.</p></div>
+            <div class="card"><h3>An invitation</h3><p>Let's catch the sunset.</p></div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">How it sounds</h2>
+        <div class="grid two">
+            <div class="card">
+                <ul class="do">
+                    <li>"I" and "you." It's one person talking to another.</li>
+                    <li>Contractions: I'll, you're, let's.</li>
+                    <li>Short sentences, then a longer one when something needs explaining.</li>
+                    <li>The exact price, time, or number. "$75 for 45 minutes," not "affordable."</li>
+                    <li>What happens next, at the end of everything: a button, a date, or a question.</li>
+                    <li>The Oxford comma.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul class="dont">
+                    <li>"We," "our team," or anything that pretends I'm bigger than I am.</li>
+                    <li>Gear talk, like bokeh, f-stops, or full-frame, unless someone asks.</li>
+                    <li>Hype words: stunning, breathtaking, capture memories that last a lifetime.</li>
+                    <li>Exclamation points in a row, or more than one per message.</li>
+                    <li>Hashtags in sentences, or emoji standing in for words.</li>
+                    <li>Jokes about how someone looks, or about a client who isn't in on it.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Words I use</h2>
+        <div class="card">
+            <div class="table">
+                <table>
+                    <thead><tr><th>Say</th><th>Not</th><th>Why</th></tr></thead>
+                    <tbody>
+                        <tr><td>Session</td><td>Shoot</td><td>It's about the person, not the camera</td></tr>
+                        <tr><td>Photos</td><td>Images, content, shots</td><td>Contracts say "Final Images" because they have to. Nothing else does.</td></tr>
+                        <tr><td>Your gallery</td><td>Client portal</td><td>It's where your photos are</td></tr>
+                        <tr><td>Finished photos</td><td>Retouched images, deliverables</td><td>Plain about what you get</td></tr>
+                        <tr><td>Grads</td><td>Graduates, seniors (for college)</td><td>Seniors are in high school</td></tr>
+                        <tr><td>Plan a session</td><td>Book now</td><td>Most people want to talk first</td></tr>
+                        <tr><td>Schedule a chat</td><td>Book a consultation</td><td>It's 20 minutes on the phone</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Something hidden</h2>
+        <div class="grid two">
+            <div class="card">
+                <p>
+                    Most things I make have a small surprise for people who look closely: the logo's aperture
+                    closes when you point at it, grads' titles toss their caps, a Green Line train rolls across
+                    the headshot map, and the hello heading changes every visit. The four kinds of light stickers do the same
+                    thing in print.
+                </p>
+            </div>
+            <div class="card">
+                <ul class="list">
+                    <li>It's a reward for noticing. Nothing important depends on finding it.</li>
+                    <li>One per thing. A page with five jokes has none.</li>
+                    <li>Never in contracts, prices, or anything about money or someone's privacy.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="title">Serious places</h2>
+        <div class="card">
+            <p>
+                Contracts, releases, and anything about money or cancellations stay plain and friendly, but not
+                jokey. They still use "I" and "you," short paragraphs, and plain words. Legal terms appear only where
+                the meaning depends on them, and get explained the first time.
+            </p>
+        </div>
+    </section>
+</Guide>
+
+<style>
+    .tag {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: 1rem;
+        padding: 1.1rem 1rem;
+    }
+
+    .tag + .tag {
+        margin-top: -1rem;
+    }
+
+    .name {
+        font-weight: 600;
+    }
+
+    .line {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    @media (max-width: 40rem) {
+        .tag {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0.25rem;
+        }
+    }
+</style>
